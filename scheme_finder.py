@@ -21,17 +21,12 @@ import os
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
-
-DB_PATH = Path(__file__).resolve().parent / "schemes_dev.db"
+import db_config
 
 
 def _get_db_connection() -> sqlite3.Connection:
     """Connect to schemes_dev.db with row factory for named dictionary access."""
-    if not DB_PATH.exists():
-        raise FileNotFoundError(f"Schemes database not found at {DB_PATH}")
-    conn = sqlite3.connect(str(DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+    return db_config.get_db_connection()
 
 
 def _parse_json_field(val: Any) -> Any:

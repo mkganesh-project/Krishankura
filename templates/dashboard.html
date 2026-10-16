@@ -3,157 +3,740 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KrishiMitra AI 🌱 Smart Farm Intelligence & Bilingual Voice Assistant</title>
+    <title>Krishankura AI 🌱 Precision Agritech & Farmer Intelligence Platform</title>
     <link rel="stylesheet" href="/static/css/dashboard.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-initial-tab="{{ initial_tab or 'section-location' }}">
 
-    <!-- Header with Centered Top-Middle Menu Navigation -->
+    <!-- ==================================================================== -->
+    <!-- HEADER: BRANDING, TOP NAVIGATION, STATUS BADGES & PROFILE -->
+    <!-- ==================================================================== -->
     <header class="header">
         <div class="header-container">
-            <!-- Left: Logo & Branding -->
-            <div class="logo-group">
-                <h1>🌱 KrishiMitra AI</h1>
-                <p>Digital Agricultural Intelligence & Voice Assistant</p>
+            <!-- Left: Brand Logo & Title -->
+            <div class="logo-group" onclick="navigateToPage('page-home')" title="Krishankura AI - Return to Homepage">
+                <div class="logo-icon-badge" aria-hidden="true">
+                    <svg class="krishankura-logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="kgBadgeGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#1A533C"/>
+                                <stop offset="100%" stop-color="#0D2E21"/>
+                            </linearGradient>
+                            <linearGradient id="kgLeafGreen" x1="12" y1="28" x2="22" y2="10" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#059669"/>
+                                <stop offset="50%" stop-color="#10B981"/>
+                                <stop offset="100%" stop-color="#34D399"/>
+                            </linearGradient>
+                            <linearGradient id="kgLeafGold" x1="32" y1="28" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#B45309"/>
+                                <stop offset="50%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#FDE68A"/>
+                            </linearGradient>
+                            <linearGradient id="kgGoldStem" x1="22" y1="36" x2="22" y2="14" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#C4A46C"/>
+                                <stop offset="100%" stop-color="#FFF2D6"/>
+                            </linearGradient>
+                            <linearGradient id="kgSoilArc" x1="10" y1="35" x2="34" y2="35" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#854D0E" stop-opacity="0.35"/>
+                                <stop offset="50%" stop-color="#C4A46C" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#854D0E" stop-opacity="0.35"/>
+                            </linearGradient>
+                            <filter id="kgGlow" x="14" y="6" width="16" height="16" filterUnits="userSpaceOnUse">
+                                <feGaussianBlur stdDeviation="1.2" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+                        <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#kgBadgeGrad)" stroke="#C4A46C" stroke-width="1.2" stroke-opacity="0.5"/>
+                        <rect x="2.5" y="2.5" width="39" height="39" rx="9.5" stroke="#FFFFFF" stroke-width="0.75" stroke-opacity="0.12"/>
+                        <path d="M12 34 C17 37 27 37 32 34" stroke="url(#kgSoilArc)" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M22 34 V15" stroke="url(#kgGoldStem)" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M22 26 C15 25 10 19 12 13 C18 13 22 19 22 26 Z" fill="url(#kgLeafGreen)"/>
+                        <path d="M22 26 C17 22 14 18 13 14" stroke="#A7F3D0" stroke-width="0.7" stroke-linecap="round" stroke-opacity="0.6"/>
+                        <path d="M22 23 C28 21 33 16 32 10 C26 10 22 16 22 23 Z" fill="url(#kgLeafGold)"/>
+                        <path d="M22 23 C26 19 29 15 31 11" stroke="#FEF3C7" stroke-width="0.7" stroke-linecap="round" stroke-opacity="0.7"/>
+                        <circle cx="22" cy="11.5" r="1.8" fill="#FFFBEB" filter="url(#kgGlow)"/>
+                        <path d="M22 8.5 V14.5 M19 11.5 H25" stroke="#FFFBEB" stroke-width="0.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-brand-row">
+                        <span class="logo-brand-name">Krishankura</span>
+                        <span class="logo-ai-badge">AI</span>
+                    </div>
+                    <p class="logo-subline">Precision Agritech</p>
+                </div>
             </div>
 
-            <!-- Top Middle: Primary Navigation Menu -->
-            <nav class="top-menu-bar" aria-label="Main Section Navigation">
-                <button type="button" class="top-menu-item active" id="menuBtnLocation" data-target="section-location">
-                    <span class="menu-icon">📍</span>
-                    <span>Farm Geolocation & Parameters</span>
+            <!-- Center: Navigation Menu -->
+            <nav class="nav-menu" id="topNavMenu" aria-label="Main Platform Navigation">
+                <button type="button" class="nav-link-btn active" id="navHome" data-target="page-home" onclick="navigateToPage('page-home')">
+                    <span>🏠 Home</span>
                 </button>
-                <button type="button" class="top-menu-item" id="menuBtnChatbot" data-target="section-chatbot">
-                    <span class="menu-icon">🎙️</span>
-                    <span>KrishiMitra Voice Chatbot</span>
+                <button type="button" class="nav-link-btn" id="navMarkets" data-target="page-markets" onclick="navigateToPage('page-markets')">
+                    <span>📊 Market Prices</span>
+                </button>
+                <div class="nav-dropdown-wrapper">
+                    <button type="button" class="nav-link-btn nav-dropdown-btn" id="navGuidance" data-target="page-guidance" onclick="navigateToPage('page-guidance')">
+                        <span>🌾 Crop Intelligence ▾</span>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="javascript:void(0)" class="nav-dropdown-item" onclick="navigateToPage('page-guidance'); window.openGeoDropdown && window.openGeoDropdown();">
+                            <span class="dropdown-item-icon">📍</span>
+                            <div class="dropdown-item-text">
+                                <strong>Farm Geolocation & Intelligence</strong>
+                                <small>GPS coordinates, soil profile & water access</small>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="nav-dropdown-item" onclick="navigateToPage('page-guidance'); window.scrollToSection && window.scrollToSection('soilTextureCard');">
+                            <span class="dropdown-item-icon">🛰️</span>
+                            <div class="dropdown-item-text">
+                                <strong>Google Earth Engine Soil Texture</strong>
+                                <small>Clay, Sand & Silt satellite telemetry</small>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="nav-dropdown-item" onclick="navigateToPage('page-guidance'); window.scrollToSection && window.scrollToSection('recsHeader');">
+                            <span class="dropdown-item-icon">🌱</span>
+                            <div class="dropdown-item-text">
+                                <strong>AI Crop Recommendations</strong>
+                                <small>ICAR verified suitability & profit ranking</small>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="nav-dropdown-item" onclick="navigateToPage('page-guidance'); window.scrollToSection && window.scrollToSection('section-calendar-block');">
+                            <span class="dropdown-item-icon">📅</span>
+                            <div class="dropdown-item-text">
+                                <strong>11-Phase Cultivation Calendar</strong>
+                                <small>Week-by-week package of practices & tasks</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <button type="button" class="nav-link-btn" id="navWeather" data-target="page-weather" onclick="navigateToPage('page-weather')">
+                    <span>🌦️ Weather & Climate</span>
+                </button>
+                <button type="button" class="nav-link-btn" id="navSchemes" data-target="page-schemes" onclick="navigateToPage('page-schemes')">
+                    <span>🏛️ Schemes</span>
+                </button>
+                <button type="button" class="nav-link-btn" id="navChatbot" data-target="page-chatbot" onclick="navigateToPage('page-chatbot')">
+                    <span>🎙️ AI Voice</span>
+                </button>
+                <button type="button" class="nav-link-btn" id="navLogin" data-target="page-login" onclick="navigateToPage('page-login')">
+                    <span>🔐 Sign In</span>
                 </button>
             </nav>
 
-            <!-- Right: System Status Indicator Badges -->
-            <div class="header-status">
-                <span class="badge info" id="headerLocationBadge">📍 Location: Not Set</span>
-                <span class="badge success" id="headerDatabaseBadge">💾 Database: Synced</span>
-                <span class="badge" id="headerVoiceBadge" style="background: rgba(255,255,255,0.2);">🎙️ Sarvam AI: Active</span>
+            <!-- Right: Language Selector, Season Badge & User Profile -->
+            <div class="header-actions">
+                <div class="lang-selector-group" role="group" aria-label="Interface Language">
+                    <button type="button" class="lang-pill-btn active" id="btnLangEn" title="English Interface">EN</button>
+                    <button type="button" class="lang-pill-btn" id="btnLangKn" title="ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್">ಕನ್ನಡ</button>
+                </div>
+
+                <span class="badge success" id="headerSeasonBadge" style="font-weight: 700;">
+                    <span class="live-pulse-dot"></span>
+                    <span>Season: {{ current_season or 'Kharif' }}</span>
+                </span>
+
+                <button type="button" class="btn-profile-pill" id="btnOpenProfile" title="View & Edit Stored Farmer Profile">
+                    <span class="profile-avatar-icon">👤</span>
+                    <span id="headerFarmerName">Farmer Profile</span>
+                </button>
+
+                <!-- Auth / Get Started Button or Active User Menu -->
+                <div class="auth-header-wrapper" id="authHeaderWrapper">
+                    <button type="button" class="btn-auth-pill" id="btnHeaderLogin" onclick="navigateToPage('page-login')" title="Sign in with Google or Email">
+                        <span class="auth-icon">🚀</span>
+                        <span class="auth-text" id="headerAuthText">Get Started</span>
+                    </button>
+                    <div class="user-profile-menu" id="headerUserMenu" style="display: none;">
+                        <button type="button" class="btn-user-pill" onclick="navigateToPage('page-login')" title="View Account Details">
+                            <img src="" alt="" class="user-avatar-img" id="headerUserAvatarImg" style="display: none;" />
+                            <span class="user-avatar-fallback" id="headerUserAvatarFallback">👤</span>
+                            <span class="user-name-text" id="headerUserNameText">Farmer</span>
+                        </button>
+                        <button type="button" class="btn-logout-mini" id="btnHeaderLogout" title="Sign Out">
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+                    ☰
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- ==================================================================== -->
+    <!-- MAIN PLATFORM CONTENT CONTAINER -->
+    <!-- ==================================================================== -->
     <main class="main-container">
 
-        <!-- ==================================================================== -->
-        <!-- SECTION 1: FARM GEOLOCATION, FARMER PARAMETERS & RECOMMENDATION SYSTEM -->
-        <!-- ==================================================================== -->
-        <section id="section-location" class="dashboard-section active">
-            
-            <!-- Farm Location & Parameter Configuration Card -->
-            <div class="card card-hero">
-                <div class="card-header">
+        <!-- ---------------------------------------------------------------- -->
+        <!-- SECTION 1: HOMEPAGE HERO SECTION -->
+        <!-- ================================================================ -->
+        <!-- PAGE 1: HOME OVERVIEW & PLATFORM PORTAL -->
+        <!-- ================================================================ -->
+        <div id="page-home" class="feature-page active-page">
+            <section id="section-hero" class="app-section">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-badge-tag">
+                            <span>🇮🇳</span>
+                            <span>Empowering Indian Farmers with Verified Agricultural Science</span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            Better Farming. Better Markets. Better Tomorrow.
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Discover farming insights, compare market prices, and access useful agricultural services—all in one place.
+                        </p>
+
+                        <div class="hero-cta-bar">
+                            <button type="button" class="btn btn-primary btn-hero-getstarted" onclick="navigateToPage('page-login')" style="background: linear-gradient(135deg, #174D35 0%, #25704E 100%); border: 1px solid rgba(196, 164, 108, 0.45); box-shadow: 0 4px 14px rgba(23, 77, 53, 0.25);">
+                                <span>🚀 Get Started • ಪ್ರಾರಂಭಿಸಿ</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="navigateToPage('page-markets')">
+                                <span>📊 Explore Market Prices</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="navigateToPage('page-guidance')">
+                                <span>🌾 Explore Crop Guidance</span>
+                            </button>
+                            <button type="button" class="btn btn-accent" onclick="navigateToPage('page-chatbot')">
+                                <span>🎙️ Talk to Voice Assistant</span>
+                            </button>
+                        </div>
+
+                        <div class="hero-status-strip">
+                            <div class="hero-stat-pill">
+                                <span>✓</span>
+                                <span>2024-25 MSP Benchmarks</span>
+                            </div>
+                            <div class="hero-stat-pill">
+                                <span>✓</span>
+                                <span>Soil & Climate Analytics</span>
+                            </div>
+                            <div class="hero-stat-pill">
+                                <span>✓</span>
+                                <span>Sarvam AI Kannada & English Voice</span>
+                            </div>
+                            <div class="hero-stat-pill">
+                                <span>✓</span>
+                                <span>Google Earth Engine Soil Texture</span>
+                            </div>
+                            <div class="hero-stat-pill">
+                                <span>✓</span>
+                                <span>Central & Karnataka Schemes Database</span>
+                            </div>
+                        </div>
+
+                        <!-- Executive Platform Quick Stats Strip -->
+                        <div class="hero-metrics-strip">
+                            <div class="hero-metric-item">
+                                <div class="hero-metric-val">15+</div>
+                                <div class="hero-metric-lbl">APMC Mandis Tracked</div>
+                            </div>
+                            <div class="hero-metric-divider"></div>
+                            <div class="hero-metric-item">
+                                <div class="hero-metric-val">250m</div>
+                                <div class="hero-metric-lbl">Earth Engine Soil Mapping</div>
+                            </div>
+                            <div class="hero-metric-divider"></div>
+                            <div class="hero-metric-item">
+                                <div class="hero-metric-val">7-Day</div>
+                                <div class="hero-metric-lbl">Live Climate Forecast</div>
+                            </div>
+                            <div class="hero-metric-divider"></div>
+                            <div class="hero-metric-item">
+                                <div class="hero-metric-val">Sarvam AI</div>
+                                <div class="hero-metric-lbl">Kannada & English Voice</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESSENTIAL FARMING SERVICES (5 QUICK ACCESS CARDS) -->
+            <section class="quick-access-section">
+                <div class="section-header-block">
                     <div>
-                        <h2 class="card-title">
-                            📍 Farm Geolocation & Farmer Parameters
+                        <h2 class="section-title">Essential Farming Services</h2>
+                        <p class="section-subtitle">Direct access to verified agricultural intelligence, prices, and support tools.</p>
+                    </div>
+                </div>
+
+                <div class="quick-cards-grid">
+                    <!-- Quick Card 1: Market Prices -->
+                    <div class="quick-card" onclick="navigateToPage('page-markets')">
+                        <div>
+                            <div class="quick-card-top-row">
+                                <div class="quick-card-icon icon-markets">📊</div>
+                                <span class="quick-card-badge">LIVE KSAMB</span>
+                            </div>
+                            <div class="quick-card-title">Market Prices</div>
+                            <div class="quick-card-desc">Compare APMC mandi rates, MSP benchmarks, and transport costs.</div>
+                        </div>
+                        <div class="quick-card-arrow">View Mandi Rates →</div>
+                    </div>
+
+                    <!-- Quick Card 2: Crop Guidance -->
+                    <div class="quick-card" onclick="navigateToPage('page-guidance')">
+                        <div>
+                            <div class="quick-card-top-row">
+                                <div class="quick-card-icon icon-guidance">🌾</div>
+                                <span class="quick-card-badge">EARTH ENGINE</span>
+                            </div>
+                            <div class="quick-card-title">Crop Guidance</div>
+                            <div class="quick-card-desc">Location-specific recommendations, soil analysis, and agronomic guidance.</div>
+                        </div>
+                        <div class="quick-card-arrow">Explore Guidance →</div>
+                    </div>
+
+                    <!-- Quick Card 3: Weather & Climate -->
+                    <div class="quick-card" onclick="navigateToPage('page-weather')">
+                        <div>
+                            <div class="quick-card-top-row">
+                                <div class="quick-card-icon icon-weather">🌦️</div>
+                                <span class="quick-card-badge">OPEN-METEO</span>
+                            </div>
+                            <div class="quick-card-title">Weather & Climate</div>
+                            <div class="quick-card-desc">Live Open-Meteo forecasts, 7-day rainfall, and monsoon advisory.</div>
+                        </div>
+                        <div class="quick-card-arrow">Check Weather →</div>
+                    </div>
+
+                    <!-- Quick Card 5: Government Schemes -->
+                    <div class="quick-card" onclick="navigateToPage('page-schemes')">
+                        <div>
+                            <div class="quick-card-top-row">
+                                <div class="quick-card-icon icon-schemes">🏛️</div>
+                                <span class="quick-card-badge">SUBSIDIES & LOANS</span>
+                            </div>
+                            <div class="quick-card-title">Govt Schemes</div>
+                            <div class="quick-card-desc">Central & Karnataka subsidies, crop insurance, and KCC loan schemes.</div>
+                        </div>
+                        <div class="quick-card-arrow">Find Schemes →</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 2: MARKET PRICES & KRISHI MARATA VAHINI -->
+        <!-- ================================================================ -->
+        <div id="page-markets" class="feature-page">
+            <section id="section-markets" class="app-section">
+
+            <!-- 3A. GRAPHICAL APMC PRICE TRENDS & HISTORICAL ANALYTICS -->
+            <div class="card market-analytics-card" style="margin-bottom: 24px; padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <span class="badge success" style="font-size: 11px; font-weight: 700;">
+                                📈 APMC Price Trends & Historical Analytics
+                            </span>
+                            <span class="badge info" style="font-size: 11px;">
+                                Krishi Marata Vahini (KSAMB)
+                            </span>
+                        </div>
+                        <h2 class="card-title" style="margin-bottom: 4px;">
+                            APMC Price Movements: Last 7 Days, 1 Month & Present Day
                         </h2>
-                        <p class="card-subtitle">
-                            Configure your farm coordinates, soil profile, and water access to run evidence-based AI crop suitability analysis.
+                        <p class="card-subtitle" style="margin: 0;">
+                            ಕಳೆದ 7 ದಿನಗಳು, 1 ತಿಂಗಳು ಮತ್ತು ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳ ಪ್ರವೃತ್ತಿ. Interactive APMC modal trading prices, minimum/maximum band, and daily arrivals volume.
                         </p>
                     </div>
-                    <span class="badge info" id="syncStatusBadge">⚡ SQLite Synchronized</span>
-                </div>
 
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="inputFarmerName">Farmer / Landowner Name</label>
-                        <input type="text" id="inputFarmerName" class="form-control" placeholder="e.g. Ramesh Kumar" value="Farmer">
-                    </div>
-                    <div class="form-group">
-                        <label for="inputFarmerPhone">Contact / Mobile Number</label>
-                        <input type="tel" id="inputFarmerPhone" class="form-control" placeholder="e.g. 9876543210" value="9876543210">
-                    </div>
-                    <div class="form-group">
-                        <label for="selectState">State</label>
-                        <select id="selectState" class="form-control">
-                            <option value="Karnataka" selected>Karnataka</option>
-                            <option value="Andhra Pradesh">Andhra Pradesh</option>
-                            <option value="Maharashtra">Maharashtra</option>
-                            <option value="Tamil Nadu">Tamil Nadu</option>
-                            <option value="Telangana">Telangana</option>
-                            <option value="Kerala">Kerala</option>
+                    <!-- Trend Range & Crop Selectors -->
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; background: var(--bg-soft-green); border-radius: 8px; padding: 3px; border: 1px solid var(--border-color);">
+                            <button type="button" class="trend-period-btn active" data-days="7" id="btnTrend7d" style="border: none; background: #FFFFFF; color: var(--brand-primary); padding: 7px 14px; font-size: 12.5px; font-weight: 700; border-radius: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.2s;">
+                                📅 Last 7 Days
+                            </button>
+                            <button type="button" class="trend-period-btn" data-days="30" id="btnTrend30d" style="border: none; background: transparent; color: var(--text-secondary); padding: 7px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+                                📆 Last 1 Month
+                            </button>
+                        </div>
+
+                        <select id="trendCommoditySelect" class="form-control form-control-sm" style="font-weight: 600; min-width: 160px;">
+                            <option value="Maize">Maize (ಮೆಕ್ಕೆಜೋಳ)</option>
+                            <option value="Rice">Paddy / Rice (ಭತ್ತ)</option>
+                            <option value="Ragi">Ragi (ರಾಗಿ)</option>
+                            <option value="Wheat">Wheat (ಗೋಧಿ)</option>
+                            <option value="Groundnut">Groundnut (ಕಡಲೆಕಾಯಿ)</option>
+                            <option value="Cotton">Cotton (ಹತ್ತಿ)</option>
+                            <option value="Red Gram">Red Gram / Tur (ತೊಗರಿ)</option>
+                            <option value="Bengal Gram">Bengal Gram (ಕಡಲೆ)</option>
+                            <option value="Onion">Onion (ಈರುಳ್ಳಿ)</option>
+                            <option value="Jowar">Jowar (ಜೋಳ)</option>
                         </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="selectDistrict">District (Select to Set Coordinates)</label>
-                        <select id="selectDistrict" class="form-control">
-                            <option value="">-- Choose Karnataka District --</option>
+
+                        <select id="trendMarketSelect" class="form-control form-control-sm" style="min-width: 170px;">
+                            <!-- Populated dynamically based on selected commodity -->
                         </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputLat">Latitude (Live GPS / Editable)</label>
-                        <input type="number" step="any" id="inputLat" class="form-control" placeholder="e.g. 15.4589" value="15.4589">
-                    </div>
-                    <div class="form-group">
-                        <label for="inputLon">Longitude (Live GPS / Editable)</label>
-                        <input type="number" step="any" id="inputLon" class="form-control" placeholder="e.g. 75.0078" value="75.0078">
-                    </div>
-                    <div class="form-group">
-                        <label for="inputAcres">Cultivable Area (Acres)</label>
-                        <input type="number" step="0.1" id="inputAcres" class="form-control" value="2.0" min="0.1">
-                    </div>
-                    <div class="form-group">
-                        <label for="inputIrrigation">Water Source & Irrigation</label>
-                        <select id="inputIrrigation" class="form-control">
-                            <option value="Borewell / Irrigated" selected>Borewell / Assured Irrigation</option>
-                            <option value="Canal / Tank">Canal / Tank Irrigated</option>
-                            <option value="Rainfed">Rainfed (Dryland / No Borewell)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="selectPlantingMonth">Planting / Sowing Month</label>
-                        <select id="selectPlantingMonth" class="form-control">
-                            <option value="June" selected>June (Kharif Early)</option>
-                            <option value="July">July (Kharif Main)</option>
-                            <option value="August">August (Kharif Late)</option>
-                            <option value="September">September (Rabi Early)</option>
-                            <option value="October">October (Rabi Main)</option>
-                            <option value="November">November (Rabi)</option>
-                            <option value="December">December (Winter)</option>
-                            <option value="January">January (Zaid / Summer)</option>
-                            <option value="February">February (Summer)</option>
-                            <option value="March">March (Summer)</option>
-                            <option value="April">April (Pre-Monsoon)</option>
-                            <option value="May">May (Early Sowing)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="selectFarmingGoal">Primary Farming Goal</label>
-                        <select id="selectFarmingGoal" class="form-control">
-                            <option value="Maximize Net Profit" selected>💰 Maximize Net Profit</option>
-                            <option value="Drought Resistance">🛡️ Drought Resistance & Low Water Risk</option>
-                            <option value="Low Investment Cost">🌱 Low Investment / Minimal Input Cost</option>
-                            <option value="High Food Security">🌾 Food Grain Security (Cereals & Millets)</option>
-                        </select>
+
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnAskTrendVoice" title="Ask AI Voice Chatbot about this price trend">
+                            🎙️ Ask AI Voice
+                        </button>
                     </div>
                 </div>
 
-                <div class="action-btn-bar">
-                    <button class="btn btn-secondary" id="btnDetectLocation">
-                        🛰️ Detect Live Location
-                    </button>
-                    <button class="btn btn-primary" id="btnAnalyzeFarm">
-                        🌾 Save & Analyze Farm Location (Get Recommendations)
-                    </button>
-                    <button class="btn btn-secondary" id="btnReloadProfile" style="margin-left: auto;">
-                        🔄 Reload Saved Profile
-                    </button>
+                <!-- KPI Metric Highlight Cards (Present, 7-Day Change, 1-Month Change, MSP) -->
+                <div class="kpi-metrics-grid">
+                    <!-- KPI 1: Present Price (At Present) -->
+                    <div class="kpi-metric-card kpi-card-present">
+                        <div class="kpi-header">
+                            <span class="kpi-label">At Present (ಇಂದಿನ ದರ)</span>
+                            <span class="badge success" style="font-size: 10px; padding: 2px 7px;">Live Modal</span>
+                        </div>
+                        <div class="kpi-val" id="kpiPresentPrice">
+                            ₹2,225
+                        </div>
+                        <div class="kpi-sub" id="kpiPresentRange">
+                            Min: ₹2,100 | Max: ₹2,350
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: 7-Day Movement -->
+                    <div class="kpi-metric-card kpi-card-7d">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Last 7 Days (೭ ದಿನಗಳ ಪ್ರವೃತ್ತಿ)</span>
+                            <span class="badge success" id="kpi7dBadge" style="font-size: 10px; padding: 2px 7px;">+1.37%</span>
+                        </div>
+                        <div class="kpi-val" id="kpi7dPrice">
+                            ₹2,195 <span style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">7d ago</span>
+                        </div>
+                        <div class="kpi-sub kpi-delta-pos" id="kpi7dDiff">
+                            ▲ +₹30 / Qtl in past week
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: 1-Month Movement -->
+                    <div class="kpi-metric-card kpi-card-30d">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Last 1 Month (೧ ತಿಂಗಳ ಪ್ರವೃತ್ತಿ)</span>
+                            <span class="badge success" id="kpi30dBadge" style="font-size: 10px; padding: 2px 7px;">+8.27%</span>
+                        </div>
+                        <div class="kpi-val" id="kpi30dPrice">
+                            ₹2,055 <span style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">30d ago</span>
+                        </div>
+                        <div class="kpi-sub kpi-delta-pos" id="kpi30dDiff">
+                            ▲ +₹170 / Qtl in past month
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: MSP Benchmark & Market Status -->
+                    <div class="kpi-metric-card kpi-card-msp">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Govt MSP Benchmark</span>
+                            <span class="badge gold" style="font-size: 10px; padding: 2px 7px;">CACP 2026</span>
+                        </div>
+                        <div class="kpi-val" id="kpiMspPrice" style="color: var(--accent-gold);">
+                            ₹2,225
+                        </div>
+                        <div class="kpi-sub" id="kpiMspStatus">
+                            Trading at MSP benchmark
+                        </div>
+                    </div>
                 </div>
 
-                <div id="locationAlert" style="margin-top: 16px; display: none;"></div>
+                <!-- Interactive Chart Canvas Container -->
+                <div style="position: relative; width: 100%; height: 340px; background: #FAFBFA; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                    <canvas id="marketPriceChart"></canvas>
+                    <div id="chartLoadingOverlay" style="display: none; position: absolute; inset: 0; background: rgba(255,255,255,0.85); border-radius: 12px; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--brand-primary);">
+                        Updating APMC Price Trends...
+                    </div>
+                </div>
+
+                <!-- Chart Legend Explanation Footer -->
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--text-secondary);">
+                    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 14px; height: 3px; background: #245C43; border-radius: 2px;"></span>
+                            <strong style="color: var(--text-primary);">Modal Price (ಮಾದರಿ ದರ)</strong>
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 14px; height: 8px; background: rgba(168, 195, 160, 0.4); border: 1px dashed #A8C3A0; border-radius: 2px;"></span>
+                            <span>Min–Max Trading Band</span>
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 14px; height: 2px; background: #D8AC55; border-top: 2px dashed #D8AC55;"></span>
+                            <span>Govt MSP Line</span>
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 10px; height: 10px; background: #A8C3A0; opacity: 0.6; border-radius: 2px;"></span>
+                            <span>Daily Arrivals (Qtl)</span>
+                        </span>
+                    </div>
+                    <span id="chartDataTimestamp" style="font-size: 11px; color: var(--text-secondary);">
+                        Live APMC Data Source: Krishi Marata Vahini (KSAMB)
+                    </span>
+                </div>
+            </div>
+
+            <!-- 3B. DAILY APMC TABLE -->
+            <div class="card market-table-card">
+
+                <div class="market-table-header">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <span class="badge gold" style="font-size: 11px; font-weight: 700;">
+                                🏛️ Krishi Marata Vahini (ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ)
+                            </span>
+                            <span class="badge info" style="font-size: 11px;">
+                                Directorate of Agricultural Marketing, Karnataka
+                            </span>
+                        </div>
+                        <h2 class="card-title">
+                            <span>📊 Daily APMC Market Prices & Mandi Arrivals</span>
+                            <span class="badge success" id="kmvLiveBadge" style="font-size: 11px;">Live APMC Bulletin</span>
+                        </h2>
+                        <p class="card-subtitle">
+                            Real-time minimum price, maximum price, modal trading rate, and arrivals from Karnataka State Agricultural Marketing Board (KSAMB).
+                        </p>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <a href="https://krishimaratavahini.karnataka.gov.in/en" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Open official Krishi Marata Vahini portal">
+                            Visit Krishi Marata Vahini ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Krishi Marata Vahini Summary Metrics Banner -->
+                <div style="background: var(--bg-soft-green); border-bottom: 1px solid var(--border-color); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                    <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                        <div>
+                            <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">State Avg Modal Price:</span>
+                            <strong id="kmvAvgPriceDisplay" style="color: var(--brand-primary); font-size: 15px; margin-left: 4px;">₹3,840 / Qtl</strong>
+                        </div>
+                        <div style="height: 20px; width: 1px; background: var(--border-color);"></div>
+                        <div>
+                            <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Total Daily Arrivals:</span>
+                            <strong id="kmvTotalArrivalsDisplay" style="color: var(--text-primary); font-size: 15px; margin-left: 4px;">45,200+ Qtl</strong>
+                        </div>
+                        <div style="height: 20px; width: 1px; background: var(--border-color);"></div>
+                        <div>
+                            <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">APMC Yards Tracked:</span>
+                            <strong style="color: var(--text-primary); font-size: 15px; margin-left: 4px;">15+ Karnataka Mandis</strong>
+                        </div>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div class="market-filter-bar">
+                        <select id="marketCommodityFilter" class="form-control form-control-sm" style="width: auto;">
+                            <option value="all">All Commodities (ಎಲ್ಲಾ ಬೆಳೆಗಳು)</option>
+                            <option value="Maize">Maize (ಮೆಕ್ಕೆಜೋಳ)</option>
+                            <option value="Rice">Paddy / Rice (ಭತ್ತ)</option>
+                            <option value="Ragi">Ragi (ರಾಗಿ)</option>
+                            <option value="Wheat">Wheat (ಗೋಧಿ)</option>
+                            <option value="Groundnut">Groundnut (ಕಡಲೆಕಾಯಿ)</option>
+                            <option value="Cotton">Cotton (ಹತ್ತಿ)</option>
+                            <option value="Red Gram">Red Gram / Tur (ತೊಗರಿ)</option>
+                            <option value="Bengal Gram">Bengal Gram / Chana (ಕಡಲೆ)</option>
+                            <option value="Onion">Onion (ಈರುಳ್ಳಿ)</option>
+                            <option value="Jowar">Jowar (ಜೋಳ)</option>
+                        </select>
+
+                        <select id="marketDistrictFilter" class="form-control form-control-sm" style="width: auto;">
+                            <option value="all">All APMC Mandis (ಎಲ್ಲಾ ಮಾರುಕಟ್ಟೆಗಳು)</option>
+                            <option value="Davanagere">Davanagere APMC</option>
+                            <option value="Dharwad">Dharwad / Hubballi APMC</option>
+                            <option value="Haveri">Haveri APMC</option>
+                            <option value="Belagavi">Belagavi APMC</option>
+                            <option value="Raichur">Raichur APMC</option>
+                            <option value="Koppal">Gangavathi APMC</option>
+                            <option value="Shivamogga">Shivamogga APMC</option>
+                            <option value="Mysuru">Mysuru APMC</option>
+                            <option value="Tumakuru">Tumakuru APMC</option>
+                            <option value="Mandya">Mandya APMC</option>
+                            <option value="Bengaluru">Bengaluru / Yeshwanthpur</option>
+                            <option value="Ballari">Ballari APMC</option>
+                            <option value="Gadag">Gadag APMC</option>
+                            <option value="Kalaburagi">Kalaburagi APMC</option>
+                            <option value="Bidar">Bidar APMC</option>
+                            <option value="Vijayapura">Vijayapura APMC</option>
+                            <option value="Bagalkote">Bagalkote APMC</option>
+                        </select>
+
+                        <input type="text" id="marketSearchInput" class="form-control form-control-sm" placeholder="Search commodity / mandi..." style="width: 170px;">
+                    </div>
+                </div>
+
+                <div class="market-table-wrapper">
+                    <table class="table-custom" id="marketPricesTable">
+                        <thead>
+                            <tr>
+                                <th>Commodity & Variety</th>
+                                <th>APMC Market & District</th>
+                                <th>Arrivals (Qtl)</th>
+                                <th>Min Price</th>
+                                <th>Max Price</th>
+                                <th>Modal Price (ಮಾದರಿ ದರ)</th>
+                                <th>MSP Benchmark</th>
+                                <th>24h Trend</th>
+                                <th>Voice Inquiry</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marketTableBody">
+                            <!-- Populated dynamically via JS from /api/market-prices -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="padding: 20px 24px; background: #FFFFFF;">
+                    <div class="mandi-calculator-box">
+                        <div class="mandi-calc-info">
+                            <h4>🚚 Local Mandi Transport & Loading Cost Estimator</h4>
+                            <p>Calculates farm-gate to local APMC mandi trolley charges based on Krishi Marata Vahini arrivals volume.</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="mandiYieldInput" style="font-size: 12.5px; font-weight: 600;">Estimated Quantity (Quintals):</label>
+                                <input type="number" id="mandiYieldInput" class="form-control form-control-sm" style="width: 90px;" value="50" min="1">
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="btnCalculateMandiCost">
+                                Calculate Cost
+                            </button>
+                            <div class="mandi-calc-result" id="mandiCostDisplay">
+                                Est. Transport: ₹1,250
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div> <!-- /#page-markets -->
+
+        <!-- ================================================================ -->
+        <!-- PAGE 3: CROP GUIDANCE & AGRO-CLIMATIC INTELLIGENCE -->
+        <!-- ================================================================ -->
+        <div id="page-guidance" class="feature-page">
+            <section id="section-guidance" class="app-section">
+            
+            <!-- Farm Location & Parameter Configuration Card (Collapsed / Hidden by Default) -->
+            <div class="card geo-collapsible-card is-collapsed" id="cardFarmGeolocation">
+                <div class="card-header geo-dropdown-header" id="geoCardHeader" title="Click header or arrow mark to expand/collapse location and soil data">
+                    <div style="flex: 1; min-width: 260px;">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <h2 class="card-title" style="margin: 0; display: flex; align-items: center; gap: 8px;">
+                                <span>📍 Farm Location & Soil Intelligence</span>
+                                <span class="header-arrow-indicator" id="headerArrowIndicator" title="Click arrow to expand/collapse">▼</span>
+                            </h2>
+                            <span class="badge info" id="syncStatusBadge">⚡ SQLite Synchronized</span>
+                        </div>
+                        <p class="card-subtitle" style="margin-top: 4px;">
+                            Select your farm location (district) and soil type to receive tailored AI crop recommendations and climate guidance.
+                        </p>
+
+                        <!-- Active Configuration Summary Pill: Only Location (District) and Soil Type -->
+                        <div class="geo-active-summary" id="geoActiveSummary">
+                            <span class="geo-summary-pill">
+                                <strong>📍 Location:</strong> <span id="summaryDistrict">Mysuru</span> • 
+                                <strong>🌱 Soil Type:</strong> <span id="summarySoilType">Clay Loam</span>
+                            </span>
+                            <button type="button" class="btn-geo-edit-pill" id="btnSummaryEdit" title="Click arrow to expand and change location or soil">
+                                <span>✏️ Change</span>
+                                <span class="pill-arrow" id="pillArrow">▼</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls: Quick Preset Dropdown Menu & Collapse/Expand Toggle -->
+                    <div class="geo-header-controls">
+                        <!-- Quick Farm Location Preset Dropdown Menu -->
+                        <div class="dropdown-preset-wrapper">
+                            <label for="selectFarmPresetDropdown" class="dropdown-preset-label">
+                                <span>⚡ Quick Location Presets ▾</span>
+                            </label>
+                            <select id="selectFarmPresetDropdown" class="form-control form-control-sm farm-preset-select" title="Select a pre-configured farm location and soil preset">
+                                <option value="saved" selected>💾 My Farm (Mysuru • Clay Loam)</option>
+                                <optgroup label="── Karnataka Districts & Soil ──">
+                                    <option value="mysuru">📍 Mysuru (Clay Loam)</option>
+                                    <option value="dharwad">📍 Dharwad (Deep Black Soil)</option>
+                                    <option value="davanagere">📍 Davanagere (Red Sandy Loam)</option>
+                                    <option value="shivamogga">📍 Shivamogga (Laterite / Red Loam)</option>
+                                    <option value="belagavi">📍 Belagavi (Medium Black Soil)</option>
+                                    <option value="tumakuru">📍 Tumakuru (Red Sandy Loam)</option>
+                                    <option value="ballari">📍 Ballari (Deep Black Soil)</option>
+                                    <option value="mandya">📍 Mandya (Alluvial Loam)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Dropdown Collapse / Expand Button with Prominent Arrow Mark -->
+                        <button type="button" class="btn-geo-dropdown-toggle" id="btnToggleGeoDropdown" title="Click arrow mark to expand farm location and soil data" aria-expanded="false">
+                            <span class="toggle-text" id="toggleGeoText">Expand Data</span>
+                            <span class="toggle-chevron" id="toggleGeoChevron">▼</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Collapsible Dropdown Body: Only Location (District) and Soil Type -->
+                <div class="geo-dropdown-body" id="geoDropdownBody">
+                    <div class="geo-simple-grid">
+                        <!-- Field 1: Location (District) -->
+                        <div class="form-group">
+                            <label for="selectDistrict" style="font-weight: 700; color: var(--brand-deep); display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                <span>📍 Location (District)</span>
+                                <span class="badge info" style="font-size: 11px;">Karnataka</span>
+                            </label>
+                            <select id="selectDistrict" class="form-control form-control-lg geo-input-styled">
+                                <option value="">-- Choose Karnataka District --</option>
+                            </select>
+                        </div>
+
+                        <!-- Field 2: Soil Type -->
+                        <div class="form-group">
+                            <label for="selectSoilType" style="font-weight: 700; color: var(--brand-deep); display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                <span>🌱 Soil Type</span>
+                                <span class="badge success" id="soilDetectBadge" style="font-size: 10.5px; padding: 2px 7px;">Earth Engine 250m</span>
+                            </label>
+                            <select id="selectSoilType" class="form-control form-control-lg geo-input-styled">
+                                <option value="Clay loam" selected>Clay Loam (ಜೇಡಿ ಗೋಡು ಮಣ್ಣು - Optimal)</option>
+                                <option value="Red Sandy Loam">Red Sandy Loam / Alfisols (ಕೆಂಪು ಮರಳು ಗೋಡು)</option>
+                                <option value="Deep Black Soil">Deep Black Cotton Soil / Vertisols (ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು)</option>
+                                <option value="Sandy loam">Sandy Loam (ಮರಳು ಗೋಡು)</option>
+                                <option value="Laterite">Laterite / Red Loam (ಲ್ಯಾಟರೈಟ್ / ಮುರಕಲ್ಲು ಮಣ್ಣು)</option>
+                                <option value="Clay">Clayey Soil (ಜೇಡಿ ಮಣ್ಣು)</option>
+                                <option value="Alluvial">Alluvial Loam (ಮೆಕ್ಕಲು ಮಣ್ಣು)</option>
+                                <option value="Auto">🌐 Auto-Detect via Earth Engine</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="action-btn-bar" style="margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="btnAnalyzeFarm" style="flex: 1; padding: 12px 24px; font-size: 14.5px; font-weight: 700;">
+                            🌾 Get AI Crop Recommendations for this Location & Soil
+                        </button>
+                        <button class="btn btn-secondary" id="btnDetectLocation" title="Auto-detect current GPS district" style="padding: 12px 18px;">
+                            🛰️ Auto-Detect Location
+                        </button>
+                    </div>
+
+                    <div id="locationAlert" style="margin-top: 16px; display: none;"></div>
+
+                    <!-- Preserved backend attributes (hidden so zero backend APIs break) -->
+                    <input type="hidden" id="inputLat" value="12.3356">
+                    <input type="hidden" id="inputLon" value="76.6197">
+                    <input type="hidden" id="inputFarmerName" value="Ganesh">
+                    <input type="hidden" id="inputFarmerPhone" value="9123456789">
+                    <input type="hidden" id="selectState" value="Karnataka">
+                    <input type="hidden" id="inputAcres" value="5.0">
+                    <input type="hidden" id="inputIrrigation" value="Rainfed">
+                    <input type="hidden" id="selectPlantingMonth" value="June">
+                    <input type="hidden" id="selectFarmingGoal" value="Maximize Net Profit">
+                    <button type="button" id="btnReloadProfile" style="display: none;"></button>
+                </div> <!-- /.geo-dropdown-body -->
             </div>
 
             <!-- Stored Profile Summary Card (Active Database Record) -->
-            <div class="card" id="storedProfileCard" style="display: none; border-left: 5px solid var(--primary);">
+            <div class="card" id="storedProfileCard" style="display: none; border-left: 5px solid var(--brand-primary);">
                 <div class="card-header">
                     <h3 class="card-title" style="font-size: 16px;">
                         📋 Active Stored Farm Profile (SQLite Record)
@@ -183,56 +766,92 @@
                     </div>
                     <div>
                         <span class="label-text">Last Synchronized</span>
-                        <strong id="storedTimestamp" style="color: var(--primary);">-</strong>
+                        <strong id="storedTimestamp" style="color: var(--brand-primary);">-</strong>
                     </div>
                 </div>
             </div>
 
             <!-- Environmental Intelligence Grid (Earth Engine Soil & Open-Meteo Weather) -->
-            <div class="grid-cards" id="envResultsGrid" style="display: none; margin-bottom: 24px;">
-                <!-- Administrative Card -->
-                <div class="card env-card">
-                    <h3 class="card-title" style="font-size: 16px;">🏡 Administrative Region</h3>
-                    <div style="margin-top: 10px;">
-                        <p><strong>Village / Town:</strong> <span id="resVillage">-</span></p>
-                        <p style="margin-top: 6px;"><strong>District:</strong> <span id="resDistrict">-</span></p>
-                        <p style="margin-top: 6px;"><strong>State:</strong> <span id="resState">-</span></p>
-                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;" id="resDisplayLocation">-</p>
-                    </div>
-                </div>
-
-                <!-- Soil Card -->
-                <div class="card env-card">
-                    <h3 class="card-title" style="font-size: 16px;">🌱 Soil Classification</h3>
-                    <div style="margin-top: 10px;">
-                        <div class="metric-tile">
-                            <div class="metric-label">USDA Soil Texture</div>
-                            <div class="metric-value" id="resSoilType">-</div>
-                            <div class="metric-subtext" id="resSoilSource">OpenLandMap via Google Earth Engine (250m)</div>
+            <div id="envResultsGrid" style="display: none; margin-bottom: 24px;">
+                <!-- Row 1: Administrative Geolocation & Earth Engine Soil Profile -->
+                <div class="grid-cards" style="margin-bottom: 20px;">
+                    <!-- Card 1: Administrative Geolocation -->
+                    <div class="card env-card">
+                        <div class="card-header" style="margin-bottom: 12px;">
+                            <h3 class="card-title" style="font-size: 15px; margin: 0;">🏡 Farm Geolocation & Elevation</h3>
+                            <span class="badge info" id="resLocationSource">🛰️ GPS Verified</span>
                         </div>
-                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;" id="resSoilNote">
-                            Modelled satellite classification (0-30 cm surface layer).
-                        </p>
+                        <div style="font-size: 13.5px;">
+                            <p><strong>Village / Town:</strong> <span id="resVillage">-</span></p>
+                            <p style="margin-top: 6px;"><strong>District:</strong> <span id="resDistrict">-</span></p>
+                            <p style="margin-top: 6px;"><strong>State:</strong> <span id="resState">-</span></p>
+                            <p style="margin-top: 6px;"><strong>Elevation:</strong> <span id="resElevation" style="font-weight: 700; color: var(--brand-primary);">-</span> m above MSL</p>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;" id="resDisplayLocation">-</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Climate & Weather Card -->
-                <div class="card env-card">
-                    <h3 class="card-title" style="font-size: 16px;">🌦️ Temperature & Weather</h3>
-                    <div style="margin-top: 10px;">
-                        <p><strong>Current Season:</strong> <span id="resSeason" class="badge success">-</span></p>
-                        <p style="margin-top: 6px;"><strong>7-Day Forecast Rain:</strong> <span id="resRain" style="font-weight: 700; color: #0284c7;">-</span> mm</p>
-                        <p style="margin-top: 6px;"><strong>Temperature Window:</strong> <span id="resTemp" style="font-weight: 700; color: #e11d48;">-</span> °C</p>
-                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">Source: Open-Meteo Weather API</p>
+                    <!-- Card 2: Actual Google Earth Engine & SoilGrids Soil Profile -->
+                    <div class="card env-card" style="border-left: 4px solid #2f855a;">
+                        <div class="card-header" style="margin-bottom: 10px;">
+                            <h3 class="card-title" style="font-size: 15px; margin: 0;">🌱 Soil Texture & Physical Profile</h3>
+                            <span class="badge success" style="font-size: 11px;">Earth Engine 250m</span>
+                        </div>
+                        
+                        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;">
+                            <span style="font-size: 12px; color: var(--text-secondary);">USDA Texture Class:</span>
+                            <span id="resSoilType" style="font-size: 18px; font-weight: 800; color: var(--brand-primary);">-</span>
+                        </div>
+
+                        <!-- Soil Composition Breakdown Bar -->
+                        <div class="soil-composition-wrapper">
+                            <div class="soil-bar-legend">
+                                <span style="color: #b94a3b;">Clay: <span id="resClayPct">--%</span></span>
+                                <span style="color: #d97706;">Sand: <span id="resSandPct">--%</span></span>
+                                <span style="color: #2f855a;">Silt: <span id="resSiltPct">--%</span></span>
+                            </div>
+                            <div class="soil-composition-bar">
+                                <div class="soil-bar-segment clay" id="barClay" style="width: 30%;" title="Clay"></div>
+                                <div class="soil-bar-segment sand" id="barSand" style="width: 45%;" title="Sand"></div>
+                                <div class="soil-bar-segment silt" id="barSilt" style="width: 25%;" title="Silt"></div>
+                            </div>
+                        </div>
+
+                        <!-- Soil Chemistry & Real-Time Physical Sensors (Open-Meteo) -->
+                        <div class="soil-grid-metrics">
+                            <div class="soil-metric-tile">
+                                <div class="label">Soil pH (0-30cm)</div>
+                                <div class="value" id="resSoilPH">--</div>
+                                <div class="subtext" id="resPHStatus">Optimal / Neutral</div>
+                            </div>
+                            <div class="soil-metric-tile">
+                                <div class="label">Organic Carbon</div>
+                                <div class="value" id="resSOC">-- g/kg</div>
+                                <div class="subtext" id="resSOCStatus">High Fertility</div>
+                            </div>
+                            <div class="soil-metric-tile">
+                                <div class="label">Live Soil Temp (0-6cm)</div>
+                                <div class="value" id="resSoilTemp" style="color: #d97706;">--°C</div>
+                                <div class="subtext">Open-Meteo Physics</div>
+                            </div>
+                            <div class="soil-metric-tile">
+                                <div class="label">Root Moisture (0-3cm)</div>
+                                <div class="value" id="resSoilMoist" style="color: #0284c7;">--%</div>
+                                <div class="subtext" id="resMoistStatus">Optimal Root Zone</div>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 10px; line-height: 1.4;" id="resMoistAdvisory">
+                            Soil moisture and temperature are actively tracked from OpenLandMap (Earth Engine 250m) and Open-Meteo land surface reanalysis.
+                        </p>
                     </div>
                 </div>
             </div>
 
             <!-- AI Crop Recommendations Section -->
-            <div id="cropRecsContainer" class="card" style="display: none; border-top: 5px solid #16a34a;">
+            <div id="cropRecsContainer" class="card" style="display: none; border-top: 5px solid var(--brand-primary);">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title" style="color: #166534;">
+                        <h2 class="card-title">
                             🌾 Location-Specific AI Crop Recommendations
                         </h2>
                         <p class="card-subtitle" id="recsSubtitle">
@@ -242,150 +861,1118 @@
                     <span class="badge success" id="recsCountBadge">0 Crops Evaluated</span>
                 </div>
 
-                <!-- Advisory Summary Text Banner -->
-                <div id="recsSummaryBanner" class="recs-summary-box">
+                <div id="recsSummaryBanner" class="recs-summary-box" style="background: var(--bg-soft-green); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;">
                     <!-- Advisory summary text injected here -->
                 </div>
 
-                <!-- Grid of Crop Recommendation Cards -->
                 <div id="cropCardsGrid" class="crop-cards-grid">
                     <!-- Dynamic cards injected via JS -->
                 </div>
             </div>
 
             <!-- Empty State Prompt -->
-            <div id="locationEmptyPrompt" class="empty-state">
-                <div class="icon">🛰️</div>
-                <h3>Enter coordinates or click "Save & Analyze Farm Location"</h3>
-                <p>KrishiMitra AI will query Google Earth Engine for soil texture, Open-Meteo for live temperatures & rainfall, and generate crop recommendations.</p>
+            <div id="locationEmptyPrompt" class="card" style="text-align: center; padding: 40px 20px;">
+                <div style="font-size: 44px; margin-bottom: 12px;">🛰️</div>
+                <h3 style="font-size: 18px; color: var(--brand-primary); margin-bottom: 8px;">Enter coordinates or click "Save & Analyze Farm Location"</h3>
+                <p style="font-size: 13.5px; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    Krishankura AI queries Google Earth Engine for soil texture, Open-Meteo for live temperatures & rainfall, and generates tailored agronomic recommendations.
+                </p>
             </div>
 
         </section>
+        </div> <!-- /#page-guidance -->
 
+        <!-- ================================================================ -->
+        <!-- PAGE 4: LIVE WEATHER & CLIMATE FORECAST (VISUAL AGRO-DASHBOARD) -->
+        <!-- ================================================================ -->
+        <div id="page-weather" class="feature-page">
+            <section id="section-weather" class="app-section">
 
-        <!-- ==================================================================== -->
-        <!-- SECTION 2: 1-TO-1 INTERACTIVE BILINGUAL VOICE CHATBOT -->
-        <!-- ==================================================================== -->
-        <section id="section-chatbot" class="dashboard-section" style="display: none;">
-            
-            <div class="card" style="box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); border-top: 5px solid var(--primary);">
-                
-                <!-- Chatbot Header & Voice Controls Toolbar -->
-                <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
-                    <div>
-                        <h2 class="card-title" style="font-size: 20px; display: flex; align-items: center; gap: 8px;">
-                            🎙️ 1-to-1 Interactive Bilingual Voice Chatbot
-                            <span class="badge success" style="font-size: 11px;">ಕನ್ನಡ + English</span>
-                        </h2>
-                        <p class="card-subtitle">
-                            Talk directly with KrishiMitra AI. Real-time voice conversion with dual Kannada and English replies in Sarvam AI human voice.
+                <!-- Weather Page Header Bar & Location Indicator -->
+                <div class="weather-top-bar">
+                    <div class="weather-top-meta">
+                        <div class="weather-location-pill" id="weatherHeroLocationBadge">
+                            <span class="loc-pin">📍</span>
+                            <span id="weatherHeroLocationText">Dharwad, Karnataka</span>
+                        </div>
+                        <span class="badge live-pulse-badge" id="weatherHeroLiveTag">
+                            <span class="live-pulse-dot"></span> Live Satellite & AWS Feed
+                        </span>
+                        <span class="weather-nwp-tag">Open-Meteo High Resolution NWP (1-11 km)</span>
+                    </div>
+                    <div class="weather-top-actions">
+                        <button type="button" class="btn btn-sm btn-weather-ai" id="btnWeatherAskAI">
+                            🎙️ <span data-i18n="weather.ask_ai_voice">Ask Voice Assistant</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 1: VISUAL CURRENT WEATHER HERO                       -->
+                <!-- ============================================================ -->
+                <div class="weather-hero-card" id="weatherHeroCard">
+                    <div class="weather-hero-main">
+                        <!-- Big Recognizable Weather Illustration & Current Condition -->
+                        <div class="weather-hero-visual">
+                            <div class="weather-hero-art" id="weatherHeroArt" title="Current Sky Condition">⛅</div>
+                            <div class="weather-hero-condition-wrap">
+                                <span class="weather-hero-cond-badge" id="resCurrentCondition">Partly Cloudy</span>
+                                <div class="weather-hero-range-sub">
+                                    <span>🌡️ <span data-i18n="weather.lbl_temp_window">Today's Window:</span> </span>
+                                    <strong id="weatherDisplayTempWindow">--°C – --°C</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prominent Numerical Temperature Element -->
+                        <div class="weather-hero-temp-block">
+                            <div class="weather-hero-temp-num" id="resCurrentTemp">--°C</div>
+                            <div class="weather-hero-feels">
+                                <span>Feels like: </span><strong id="weatherHeroFeelsLike">--°C</strong>
+                            </div>
+                        </div>
+
+                        <!-- 4 Compact Pictorial Secondary Metric Indicators -->
+                        <div class="weather-hero-metrics-grid">
+                            <!-- Metric 1: Relative Humidity -->
+                            <div class="weather-hero-metric-tile">
+                                <div class="metric-icon-bubble bubble-sky">💧</div>
+                                <div class="metric-info">
+                                    <span class="metric-lbl" data-i18n="weather.lbl_humidity">Humidity</span>
+                                    <strong class="metric-val" id="resCurrentHumidity">--%</strong>
+                                    <span class="metric-sub" id="weatherHeroHumidityTag">Vegetative Zone</span>
+                                </div>
+                            </div>
+
+                            <!-- Metric 2: Wind Speed & Direction -->
+                            <div class="weather-hero-metric-tile">
+                                <div class="metric-icon-bubble bubble-teal">💨</div>
+                                <div class="metric-info">
+                                    <span class="metric-lbl" data-i18n="weather.lbl_wind">Wind Speed</span>
+                                    <strong class="metric-val" id="resCurrentWind">-- km/h</strong>
+                                    <span class="metric-sub" id="weatherHeroWindTag">Gentle Breeze</span>
+                                </div>
+                            </div>
+
+                            <!-- Metric 3: Live Precipitation Rate -->
+                            <div class="weather-hero-metric-tile">
+                                <div class="metric-icon-bubble bubble-indigo">🌧️</div>
+                                <div class="metric-info">
+                                    <span class="metric-lbl" data-i18n="weather.lbl_precip">Rainfall Rate</span>
+                                    <strong class="metric-val" id="resCurrentPrecip">0.0 mm/h</strong>
+                                    <span class="metric-sub" id="weatherLiveRainRate">No active rain</span>
+                                </div>
+                            </div>
+
+                            <!-- Metric 4: Foliar Spray Window Status -->
+                            <div class="weather-hero-metric-tile">
+                                <div class="metric-icon-bubble bubble-emerald">🛡️</div>
+                                <div class="metric-info">
+                                    <span class="metric-lbl" data-i18n="weather.lbl_spray">Spray Window</span>
+                                    <strong class="metric-val" id="weatherHeroSprayVal" style="font-size: 15px; color: var(--brand-primary);">Optimal</strong>
+                                    <span class="metric-sub" id="weatherLiveTempSubtext">Live: --°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual 1-Sentence Farming Impact Summary Banner -->
+                    <div class="weather-hero-impact-strip">
+                        <div class="impact-badge-tag">🌾 <span data-i18n="weather.farming_impact">Farming Impact</span></div>
+                        <div class="impact-text" id="weatherHeroFarmingImpact">
+                            Optimal temperature and light breeze: Ideal for active field operations and foliar spraying.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 2: RAINFALL AND MONSOON VISUALIZATION                -->
+                <!-- ============================================================ -->
+                <div class="weather-visual-card rainfall-dashboard-card">
+                    <div class="visual-card-header">
+                        <div>
+                            <h3 class="visual-card-title">
+                                <span>🌧️</span>
+                                <span data-i18n="weather.rainfall_dashboard_title">Rainfall & Monsoon Visualization</span>
+                            </h3>
+                            <p class="visual-card-subtitle" data-i18n="weather.rainfall_dashboard_subtitle">
+                                7-day cumulative precipitation forecast, daily rain probabilities, and field drainage advisories.
+                            </p>
+                        </div>
+
+                        <!-- 7-Day Cumulative Total KPI -->
+                        <div class="rain-total-kpi-badge">
+                            <span class="kpi-label" data-i18n="weather.lbl_rain_7d">7-Day Total Forecast</span>
+                            <div class="kpi-number-wrap">
+                                <span class="kpi-number" id="weatherDisplayRain">0.0 mm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rainfall Intensity Scale Gauge (Visual Indicator) -->
+                    <div class="rain-intensity-bar-wrapper">
+                        <div class="intensity-label-row">
+                            <span class="intensity-legend-title">⚡ <span data-i18n="weather.rain_intensity_scale">Rainfall Intensity Scale:</span></span>
+                            <span class="intensity-status-active" id="rainIntensityActiveText">No Active Rain</span>
+                        </div>
+                        <div class="rain-intensity-gauge" id="rainIntensityGauge">
+                            <div class="gauge-step" data-level="none">
+                                <span class="step-indicator"></span>
+                                <span class="step-label">No Rain (0 mm)</span>
+                            </div>
+                            <div class="gauge-step" data-level="light">
+                                <span class="step-indicator"></span>
+                                <span class="step-label">Light (&lt; 5 mm)</span>
+                            </div>
+                            <div class="gauge-step" data-level="moderate">
+                                <span class="step-indicator"></span>
+                                <span class="step-label">Moderate (5–15 mm)</span>
+                            </div>
+                            <div class="gauge-step" data-level="heavy">
+                                <span class="step-indicator"></span>
+                                <span class="step-label">Heavy (&gt; 15 mm)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7-Day Visual Rainfall Bar Chart -->
+                    <div class="rainfall-chart-container">
+                        <div class="rainfall-chart-header">
+                            <span class="chart-section-title">📊 <span data-i18n="weather.rainfall_barchart_title">Daily Expected Rainfall & Probability</span></span>
+                            <span class="chart-unit-tag">Units: mm / 24h</span>
+                        </div>
+                        <div class="rainfall-bar-chart-grid" id="rainfallBarChartGrid">
+                            <!-- 7 Visual Rainfall Columns Injected Dynamically by JS -->
+                            <div class="chart-loading-placeholder">Loading 7-day rainfall chart from Open-Meteo...</div>
+                        </div>
+                    </div>
+
+                    <!-- Short Drainage & Field Advisory Callout -->
+                    <div class="rain-advisory-callout" id="weatherRainAdvisoryBox">
+                        <div class="advisory-icon-badge">🚜</div>
+                        <div class="advisory-body">
+                            <strong class="advisory-heading" data-i18n="weather.monsoon_advisory_head">Drainage & Monsoon Action:</strong>
+                            <p class="advisory-sentence" id="weatherRainAdvisory">
+                                Loading live monsoon and precipitation forecast from Open-Meteo...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 3: SEVEN-DAY VISUAL WEATHER FORECAST CARDS           -->
+                <!-- ============================================================ -->
+                <div class="weather-visual-card forecast-dashboard-card">
+                    <div class="climate-header-bar">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <h3 class="visual-card-title" style="margin: 0;">
+                                    <span>📅</span>
+                                    <span data-i18n="weather.forecast_section_title">7-Day Visual Agro-Weather Forecast</span>
+                                </h3>
+                                <span class="badge info" style="font-size: 11px;">Open-Meteo API</span>
+                            </div>
+                            <p class="visual-card-subtitle" style="margin: 4px 0 0;" data-i18n="weather.forecast_section_subtitle">
+                                Daily weather cards with pictorial icons, diurnal temperature bounds, and precipitation likelihood.
+                            </p>
+                        </div>
+
+                        <!-- Toggle Button Group: Past vs Future -->
+                        <div class="climate-toggle-group">
+                            <button type="button" class="climate-toggle-btn active" id="btnClimateForecast" data-i18n="guidance.btn_forecast">
+                                ➡️ Next 7 Days (Forecast)
+                            </button>
+                            <button type="button" class="climate-toggle-btn" id="btnClimatePast" data-i18n="guidance.btn_past">
+                                ⬅️ Past 7 Days (Observed)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+                        <span class="badge success" id="resClimateModeBadge">Mode: Next 7 Days Forecast</span>
+                    </div>
+
+                    <!-- 7 Daily Visual Cards Container (Populated via JS) -->
+                    <div class="climate-daily-grid pictorial-daily-grid" id="climateDailyGrid">
+                        <!-- 7 Pictorial Daily Cards Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 4: TEMPERATURE VISUALIZATION (COMMON-SCALE RANGE)    -->
+                <!-- ============================================================ -->
+                <div class="weather-visual-card temp-range-dashboard-card">
+                    <div class="visual-card-header">
+                        <div>
+                            <h3 class="visual-card-title">
+                                <span>🌡️</span>
+                                <span data-i18n="weather.temp_range_title">Temperature Window Comparison</span>
+                            </h3>
+                            <p class="visual-card-subtitle" data-i18n="weather.temp_range_subtitle">
+                                Visual diurnal temperature ranges on a synchronized common scale across all 7 days.
+                            </p>
+                        </div>
+                        <div class="temp-scale-legend">
+                            <span class="scale-dot cold"></span> <span class="scale-text">Cool Morning</span>
+                            <span class="scale-bar-preview"></span>
+                            <span class="scale-dot warm"></span> <span class="scale-text">Afternoon Peak</span>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Temperature Range Chart Grid -->
+                    <div class="temp-range-comparison-grid" id="tempRangeComparisonGrid">
+                        <!-- 7 Scaled Range Bars Injected by JS -->
+                        <div class="chart-loading-placeholder">Building temperature range comparison...</div>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 5: PICTORIAL FARMING WEATHER ADVISORIES (4 CARDS)    -->
+                <!-- ============================================================ -->
+                <div class="weather-visual-card advisories-dashboard-card">
+                    <div class="visual-card-header">
+                        <div>
+                            <h3 class="visual-card-title">
+                                <span>🛡️</span>
+                                <span data-i18n="weather.advisories_title">Pictorial Farming Weather Advisories</span>
+                            </h3>
+                            <p class="visual-card-subtitle" data-i18n="weather.advisories_subtitle">
+                                Clear, actionable agronomic recommendations driven by live atmospheric and soil measurements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pictorial-advisories-grid">
+                        <!-- Advisory Card 1: Rain & Drainage -->
+                        <div class="pictorial-advisory-card" id="cardAdvisoryRain">
+                            <div class="advisory-card-top">
+                                <div class="advisory-card-icon icon-rain">🌧️</div>
+                                <span class="advisory-badge badge-rain" id="badgeAdvisoryRain">Monsoon Watch</span>
+                            </div>
+                            <h4 class="advisory-card-title" data-i18n="weather.card_rain">Precipitation & Drainage</h4>
+                            <p class="advisory-card-body" id="weatherRainAdvisoryCardText">
+                                Review field drainage trenches to avoid waterlogging during forecasted showers.
+                            </p>
+                        </div>
+
+                        <!-- Advisory Card 2: Spraying & Foliar Window -->
+                        <div class="pictorial-advisory-card" id="cardAdvisorySpray">
+                            <div class="advisory-card-top">
+                                <div class="advisory-card-icon icon-spray">🎯</div>
+                                <span class="advisory-badge badge-spray" id="weatherLiveSpraySafety">Safe for foliar nutrition</span>
+                            </div>
+                            <h4 class="advisory-card-title" data-i18n="weather.card_spray">Spraying Safety Window</h4>
+                            <div class="advisory-card-metric" id="weatherDisplayWind">12.1 km/h • Gentle Breeze</div>
+                            <p class="advisory-card-body" id="weatherSprayAdvisory">
+                                Safe conditions (gentle breeze, no rain). Avoid midday sun; recommend early morning (7-10 AM).
+                            </p>
+                        </div>
+
+                        <!-- Advisory Card 3: Crop Thermal Comfort -->
+                        <div class="pictorial-advisory-card" id="cardAdvisoryThermal">
+                            <div class="advisory-card-top">
+                                <div class="advisory-card-icon icon-temp">🌡️</div>
+                                <span class="advisory-badge badge-thermal" id="badgeAdvisoryThermal">Optimal Vegetative Window</span>
+                            </div>
+                            <h4 class="advisory-card-title" data-i18n="weather.card_temp">Crop Thermal Comfort</h4>
+                            <p class="advisory-card-body" id="weatherThermalAdvisory">
+                                Relative Humidity: 60% (Optimal vegetative growth window).
+                            </p>
+                        </div>
+
+                        <!-- Advisory Card 4: Root Zone Soil Moisture -->
+                        <div class="pictorial-advisory-card" id="cardAdvisorySoil">
+                            <div class="advisory-card-top">
+                                <div class="advisory-card-icon icon-soil">🌱</div>
+                                <span class="advisory-badge badge-soil" id="weatherSoilMoistureBadge">Optimal Root Zone</span>
+                            </div>
+                            <h4 class="advisory-card-title" data-i18n="weather.card_soil">Root Zone Soil Moisture</h4>
+                            <div class="advisory-card-metric" id="weatherSoilMoistureVal">35% Moisture (0-30 cm)</div>
+                            <p class="advisory-card-body" id="weatherSoilMoistureAdvisory">
+                                Soil moisture content is adequate. Retain surface mulch to conserve moisture.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- SECTION 6: FARM WEATHER ACTION PLAN (4 OPERATIONS TILES)     -->
+                <!-- ============================================================ -->
+                <div class="weather-visual-card action-plan-dashboard-card">
+                    <div class="visual-card-header">
+                        <div>
+                            <h3 class="visual-card-title">
+                                <span>🚜</span>
+                                <span data-i18n="weather.action_plan_title">Farm Weather Action Plan</span>
+                            </h3>
+                            <p class="visual-card-subtitle" data-i18n="weather.action_plan_subtitle">
+                                Recommended agronomic operations based on next 7-day weather pattern.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="farm-action-plan-grid" id="weatherActionPlanGrid">
+                        <!-- Operation Tile 1: Field Operations -->
+                        <div class="action-plan-tile">
+                            <div class="action-tile-header">
+                                <span class="action-tile-icon">🚜</span>
+                                <span class="badge success" id="actionStatusFieldOps">Favorable</span>
+                            </div>
+                            <h5 class="action-tile-title">Field Operations (Plowing / Weeding)</h5>
+                            <p class="action-tile-desc" id="actionDescFieldOps">
+                                Ground conditions suitable for secondary tillage and mechanical inter-cultivation before heavier rains.
+                            </p>
+                        </div>
+
+                        <!-- Operation Tile 2: Irrigation Scheduling -->
+                        <div class="action-plan-tile">
+                            <div class="action-tile-header">
+                                <span class="action-tile-icon">💧</span>
+                                <span class="badge warning" id="actionStatusIrrigation">Pause Irrigation</span>
+                            </div>
+                            <h5 class="action-tile-title">Irrigation Scheduling</h5>
+                            <p class="action-tile-desc" id="actionDescIrrigation">
+                                Significant rainfall expected over the coming week. Pause surface irrigation to conserve groundwater.
+                            </p>
+                        </div>
+
+                        <!-- Operation Tile 3: Spray Window -->
+                        <div class="action-plan-tile">
+                            <div class="action-tile-header">
+                                <span class="action-tile-icon">🎯</span>
+                                <span class="badge success" id="actionStatusSpraying">Open Window</span>
+                            </div>
+                            <h5 class="action-tile-title">Foliar Nutrition & Bio-Spray</h5>
+                            <p class="action-tile-desc" id="actionDescSpraying">
+                                Wind speed is within safe thresholds (&lt; 15 km/h). Conduct spraying during calm early morning hours.
+                            </p>
+                        </div>
+
+                        <!-- Operation Tile 4: Crop Protection / Disease Alert -->
+                        <div class="action-plan-tile">
+                            <div class="action-tile-header">
+                                <span class="action-tile-icon">🛡️</span>
+                                <span class="badge info" id="actionStatusProtection">Disease Watch</span>
+                            </div>
+                            <h5 class="action-tile-title">Crop Protection & Fungal Watch</h5>
+                            <p class="action-tile-desc" id="actionDescProtection">
+                                Moderate humidity and warm temps favor foliar fungal activity. Inspect lower leaf surfaces regularly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Source & Metadata -->
+                <div class="weather-footer-meta">
+                    <span>📡 Sources: Open-Meteo High-Resolution Numerical Weather Prediction & Copernicus ERA5 Climate Archive</span>
+                    <span>Annual Normal Rainfall: <strong id="resAnnualRain" style="color: var(--brand-primary);">-</strong> mm</span>
+                </div>
+
+            </section>
+        </div> <!-- /#page-weather -->
+
+        <!-- ================================================================ -->
+        <!-- PAGE 5: GOVERNMENT SCHEMES & WELFARE EXPLORER (PREMIUM DIRECTORY) -->
+        <!-- ================================================================ -->
+        <div id="page-schemes" class="feature-page">
+            <section id="section-schemes" class="app-section">
+                <!-- Institutional Hero Card -->
+                <div class="card schemes-hero-card">
+                    <div class="schemes-hero-header">
+                        <!-- Top-Left Corner: Central Government Emblem (State Emblem of India) -->
+                        <div class="gov-official-corner corner-left" title="Government of India / ಭಾರತ ಸರ್ಕಾರ">
+                            <div class="gov-emblem-badge">
+                                <img src="/static/images/emblem_india.svg" alt="Central Government Emblem - State Emblem of India" class="gov-emblem-img emblem-india-img">
+                            </div>
+                            <div class="gov-corner-caption">
+                                <span class="gov-corner-kn">ಭಾರತ ಸರ್ಕಾರ</span>
+                                <span class="gov-corner-en">Govt. of India</span>
+                                <span class="gov-corner-dept">Central MoA&FW</span>
+                            </div>
+                        </div>
+
+                        <!-- Center: Directory Title, Verification Badges & Subtitle -->
+                        <div class="schemes-hero-center-content">
+                            <div class="schemes-title-row">
+                                <h2 class="card-title schemes-main-title" data-i18n="schemes.section_title">
+                                    Government Schemes & Farmer Welfare Directory
+                                </h2>
+                                <div class="schemes-badges-wrap">
+                                    <span class="badge success" id="schemesCountBadge">Loading Schemes...</span>
+                                    <span class="badge badge-verified-gov">
+                                        🛡️ Verified Central & Karnataka State Directory
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="card-subtitle schemes-main-subtitle" data-i18n="schemes.section_subtitle">
+                                Verified Central Government (MoA&FW, GoI) and Karnataka State (Raitha Siri, GoK) agricultural welfare programs, direct income transfers (DBT), crop insurance subsidies, and institutional credit schemes.
+                            </p>
+                        </div>
+
+                        <!-- Top-Right Corner: Karnataka State Government Emblem & AI Assistant Action -->
+                        <div class="gov-official-corner corner-right" title="Government of Karnataka / ಕರ್ನಾಟಕ ಸರ್ಕಾರ">
+                            <div class="gov-corner-top-row">
+                                <div class="gov-corner-caption text-right">
+                                    <span class="gov-corner-kn">ಕರ್ನಾಟಕ ಸರ್ಕಾರ</span>
+                                    <span class="gov-corner-en">Govt. of Karnataka</span>
+                                    <span class="gov-corner-dept">Raitha Siri Portal</span>
+                                </div>
+                                <div class="gov-emblem-badge">
+                                    <img src="/static/images/emblem_karnataka.svg" alt="Karnataka State Government Emblem - Seal of Karnataka" class="gov-emblem-img emblem-karnataka-img">
+                                </div>
+                            </div>
+                            <div class="schemes-hero-actions">
+                                <button type="button" class="btn btn-sm btn-schemes-ai" id="btnSchemesAskAI">
+                                    🎙️ <span data-i18n="schemes.ask_ai_btn">Ask AI Voice Assistant</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Institutional Credibility Highlights Strip -->
+                    <div class="schemes-trust-strip">
+                        <div class="trust-stat-item">
+                            <div class="trust-stat-icon">🏛️</div>
+                            <div class="trust-stat-info">
+                                <span class="trust-stat-val">Central & Karnataka</span>
+                                <span class="trust-stat-lbl">Dual-Accredited Schemes</span>
+                            </div>
+                        </div>
+                        <div class="trust-stat-item">
+                            <div class="trust-stat-icon">💸</div>
+                            <div class="trust-stat-info">
+                                <span class="trust-stat-val">100% DBT Benefits</span>
+                                <span class="trust-stat-lbl">Direct to Bank (Aadhaar/NPCI)</span>
+                            </div>
+                        </div>
+                        <div class="trust-stat-item">
+                            <div class="trust-stat-icon">🔗</div>
+                            <div class="trust-stat-info">
+                                <span class="trust-stat-val">Official Portals</span>
+                                <span class="trust-stat-lbl">Zero Middlemen / Verified Links</span>
+                            </div>
+                        </div>
+                        <div class="trust-stat-item">
+                            <div class="trust-stat-icon">⚡</div>
+                            <div class="trust-stat-info">
+                                <span class="trust-stat-val">Smart Filtering</span>
+                                <span class="trust-stat-lbl">Search by Benefit & Eligibility</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search & Category Command Bar -->
+                    <div class="schemes-toolbar-premium">
+                        <!-- Live Search Bar -->
+                        <div class="schemes-search-wrap">
+                            <span class="schemes-search-icon">🔍</span>
+                            <input type="text" id="schemesSearchInput" class="schemes-search-input" placeholder="Search schemes by name, benefits, or keywords (e.g. PM-Kisan, KCC, Solar, Insurance)...">
+                        </div>
+
+                        <!-- Category Filter Pills (Preserving all exact data-category keys) -->
+                        <div class="category-filter-pills" id="schemesCategoryPills">
+                            <button type="button" class="pill-btn active" data-category="all">🏛️ All Schemes</button>
+                            <button type="button" class="pill-btn" data-category="income">💰 Direct Income Support</button>
+                            <button type="button" class="pill-btn" data-category="insurance">🛡️ Crop Insurance (PMFBY)</button>
+                            <button type="button" class="pill-btn" data-category="credit">💳 Kisan Credit Card & Loans</button>
+                            <button type="button" class="pill-btn" data-category="irrigation">☀️ PM-KUSUM & Solar</button>
+                            <button type="button" class="pill-btn" data-category="mechanization">🚜 Farm Machinery</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Schemes Grid Container -->
+                    <div class="schemes-cards-grid" id="schemesCardsContainer">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </section>
+        </div> <!-- /#page-schemes -->
+
+        <!-- ================================================================ -->
+        <!-- PAGE 6: BILINGUAL VOICE ASSISTANT & CROP ADVISORY -->
+        <!-- ================================================================ -->
+        <div id="page-chatbot" class="feature-page">
+            <section id="section-chatbot" class="app-section">
+                <div class="card" style="border-top: 5px solid var(--brand-primary);">
+                    <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+                        <div>
+                            <h2 class="card-title">
+                                <span>🎙️ 1-to-1 Interactive Bilingual Voice Chatbot</span>
+                                <span class="badge success" style="font-size: 11px;">ಕನ್ನಡ + English</span>
+                            </h2>
+                            <p class="card-subtitle">
+                                Talk directly with Krishankura AI. Real-time voice conversion with dual Kannada and English replies in Sarvam AI human voice.
+                            </p>
+                        </div>
+
+                        <!-- Voice Engine Controls Toolbar -->
+                        <div class="voice-controls-toolbar">
+                            <div class="control-item">
+                                <label for="selectVoiceSpeaker">Speaker:</label>
+                                <select id="selectVoiceSpeaker" class="form-control form-control-sm">
+                                    <option value="kavya" selected>👩 Kavya (Female - Natural)</option>
+                                    <option value="priya">👩 Priya (Female - Expressive)</option>
+                                    <option value="aditya">👨 Aditya (Male - Resonant)</option>
+                                    <option value="rahul">👨 Rahul (Male - Friendly)</option>
+                                    <option value="roopa">👩 Roopa (Female - Gentle)</option>
+                                    <option value="ratan">👨 Ratan (Male - Grounded)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-item">
+                                <label for="selectChatLang">Voice Lang:</label>
+                                <select id="selectChatLang" class="form-control form-control-sm">
+                                    <option value="Kannada" selected>ಕನ್ನಡ (Kannada Voice)</option>
+                                    <option value="English">English (English Voice)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-item">
+                                <label for="rangePace">Pace:</label>
+                                <input type="range" id="rangePace" min="0.8" max="1.2" step="0.1" value="1.0" style="width: 55px; cursor: pointer;">
+                                <span id="paceValueLabel" style="font-size: 11px; font-weight: 700; color: var(--text-secondary);">1.0x</span>
+                            </div>
+
+                            <div class="control-item" style="margin-left: 2px;">
+                                <input type="checkbox" id="checkAutoSpeak" checked style="cursor: pointer;">
+                                <label for="checkAutoSpeak" style="cursor: pointer;">🔊 Auto-Speak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Conversational Memory Context Strip -->
+                    <div class="memory-context-strip">
+                        <strong style="font-size: 12px; color: var(--brand-primary); display: flex; align-items: center; gap: 4px;">
+                            🧠 Assistant Memory:
+                        </strong>
+                        <div id="memoryBadgesContainer" class="memory-badges-list">
+                            <span class="badge info" style="font-size: 11px;">📌 Status: Initializing session...</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Chat Stream Box -->
+                    <div id="chatStream" class="chat-stream-box">
+                        <!-- Messages will be injected dynamically -->
+                    </div>
+
+                    <!-- Quick Suggestion Prompt Chips -->
+                    <div class="quick-chips-wrapper">
+                        <button class="quick-prompt-chip" data-prompt="ದಾವಣಗೆರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮೆಕ್ಕೆಜೋಳದ ಕನಿಷ್ಠ, ಗರಿಷ್ಠ ಮತ್ತು ಮಾದರಿ ದರ ಎಷ್ಟು? (Maize prices in Davanagere APMC?)">
+                            📊 ದಾವಣಗೆರೆ ಮೆಕ್ಕೆಜೋಳ ದರ (Davanagere Maize)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ರಾಗಿಗೆ ಅತಿ ಹೆಚ್ಚು ಬೆಲೆ ಯಾವ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿದೆ? (Which APMC has highest price for Ragi?)">
+                            🌾 ರಾಗಿ ಗರಿಷ್ಠ ದರ (Ragi Highest Price)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ಕಲಬುರಗಿ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ತೊಗರಿ ಬೇಳೆಯ ಇಂದಿನ ಕನಿಷ್ಠ ಮತ್ತು ಮಾದರಿ ದರ ತಿಳಿಸಿ (Tur price in Kalaburagi today)">
+                            🥜 ಕಲಬುರಗಿ ತೊಗರಿ ದರ (Kalaburagi Tur)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ಇಂದಿನ ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ ಮಾರುಕಟ್ಟೆ ದರಗಳ ವಿವರ ನೀಡಿ (Give today's Krishi Marata Vahini market rates)">
+                            🏛️ ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ ದರಗಳು (Mandi Rates)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ನನ್ನ ಹೊಲಕ್ಕೆ ಯಾವ ಬೆಳೆ ಸೂಕ್ತ? (Which crop is suitable for my land?)">
+                            🌱 ಯಾವ ಬೆಳೆ ಸೂಕ್ತ? (Which crop is best?)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ರಾಗಿ ಬೆಳೆಯಲ್ಲಿ ಬೆಂಕಿ ರೋಗದ ಲಕ್ಷಣಗಳು ಮತ್ತು ನಿವಾರಣೋಪಾಯ ತಿಳಿಸಿ (Ragi blast disease symptoms and control with image)">
+                            🔬 ರಾಗಿ ಬೆಂಕಿ ರೋಗ (Ragi Blast Visual)
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="Please speak in English">
+                            🌐 Speak in English
+                        </button>
+                        <button class="quick-prompt-chip" data-prompt="ದಯವಿಟ್ಟು ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ (Please speak in Kannada)">
+                            🗣️ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ
+                        </button>
+                    </div>
+
+                    <!-- Voice Input Controls & Mic Action Bar -->
+                    <div class="chat-input-bar">
+                        <button id="btnVoiceMic" class="btn-mic" title="Click to speak in Kannada or English">
+                            <span class="mic-icon">🎙️</span>
+                        </button>
+
+                        <div style="flex: 1; min-width: 200px;">
+                            <input type="text" id="inputUserChat" class="form-control" placeholder="Speak into microphone or type your farming question..." style="height: 48px; font-size: 14px;">
+                        </div>
+
+                        <button id="btnSendChat" class="btn btn-primary" style="height: 48px; padding: 0 24px;">
+                            ➤ Send
+                        </button>
+                    </div>
+                    
+                    <div id="micStatusText" class="mic-status-text">
+                        Tap mic to speak or type your question in Kannada / English
+                    </div>
+                </div>
+            </section>
+        </div> <!-- /#page-chatbot -->
+
+        <!-- ================================================================ -->
+        <!-- PAGE 7: AUTHENTICATION & LOGIN (GOOGLE FIREBASE & EMAIL/PASSWORD) -->
+        <!-- ================================================================ -->
+        <div id="page-login" class="feature-page">
+            <section class="auth-portal-section">
+                <div class="auth-portal-wrapper">
+                    <!-- Left: Brand Showcase & Value Proposition -->
+                    <div class="auth-showcase-card">
+                        <div class="auth-brand-header">
+                            <div class="auth-emblem-badge" aria-hidden="true">
+                                <svg class="krishankura-logo-svg" viewBox="0 0 44 44" fill="none" style="width: 44px; height: 44px;">
+                                    <defs>
+                                        <linearGradient id="kgBadgeGradAuth" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#1A533C"/>
+                                            <stop offset="100%" stop-color="#0D2E21"/>
+                                        </linearGradient>
+                                        <linearGradient id="kgLeafGreenAuth" x1="12" y1="28" x2="22" y2="10" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#059669"/>
+                                            <stop offset="50%" stop-color="#10B981"/>
+                                            <stop offset="100%" stop-color="#34D399"/>
+                                        </linearGradient>
+                                        <linearGradient id="kgLeafGoldAuth" x1="32" y1="28" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#B45309"/>
+                                            <stop offset="50%" stop-color="#F59E0B"/>
+                                            <stop offset="100%" stop-color="#FDE68A"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#kgBadgeGradAuth)" stroke="#C4A46C" stroke-width="1.2" stroke-opacity="0.6"/>
+                                    <path d="M12 34 C17 37 27 37 32 34" stroke="#C4A46C" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M22 34 V15" stroke="#FFF2D6" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M22 26 C15 25 10 19 12 13 C18 13 22 19 22 26 Z" fill="url(#kgLeafGreenAuth)"/>
+                                    <path d="M22 23 C28 21 33 16 32 10 C26 10 22 16 22 23 Z" fill="url(#kgLeafGoldAuth)"/>
+                                    <circle cx="22" cy="11.5" r="1.8" fill="#FFFBEB"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="auth-brand-title">Krishankura AI</h2>
+                                <p class="auth-brand-tagline">Precision Agritech • ನಿಖರ ಕೃಷಿ</p>
+                            </div>
+                        </div>
+
+                        <h3 class="auth-pitch-title">
+                            Empowering Indian Farmers with Intelligent Agronomy & Transparent Markets
+                        </h3>
+                        <p class="auth-pitch-subtitle">
+                            Sign in to save your farm coordinates, receive personalized ICAR cultivation schedules, monitor live APMC prices, and speak naturally with our bilingual AI assistant.
                         </p>
-                    </div>
 
-                    <!-- Voice Engine Controls Toolbar -->
-                    <div class="voice-controls-toolbar">
-                        
-                        <!-- Sarvam AI Speaker Selector -->
-                        <div class="control-item">
-                            <label for="selectVoiceSpeaker">Speaker:</label>
-                            <select id="selectVoiceSpeaker" class="form-control form-control-sm">
-                                <option value="kavya" selected>👩 Kavya (Female - Natural)</option>
-                                <option value="priya">👩 Priya (Female - Expressive)</option>
-                                <option value="aditya">👨 Aditya (Male - Resonant)</option>
-                                <option value="rahul">👨 Rahul (Male - Friendly)</option>
-                                <option value="roopa">👩 Roopa (Female - Gentle)</option>
-                                <option value="ratan">👨 Ratan (Male - Grounded)</option>
-                            </select>
+                        <div class="auth-benefits-list">
+                            <div class="auth-benefit-item">
+                                <span class="benefit-icon">📊</span>
+                                <div>
+                                    <strong>Real-time APMC Mandi Intelligence</strong>
+                                    <p>Official Krishi Marata Vahini mandi rates and 2024-25 MSP benchmarks.</p>
+                                </div>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <span class="benefit-icon">🛰️</span>
+                                <div>
+                                    <strong>Google Earth Engine Soil Texture</strong>
+                                    <p>Instant Clay, Sand, and Silt composition with ICAR crop suitability matching.</p>
+                                </div>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <span class="benefit-icon">🌦️</span>
+                                <div>
+                                    <strong>Live Agrometeorology</strong>
+                                    <p>7-day precipitation forecasts and safe pesticide spraying advisories.</p>
+                                </div>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <span class="benefit-icon">🎙️</span>
+                                <div>
+                                    <strong>Bilingual Sarvam AI Voice Assistant</strong>
+                                    <p>Speak in Kannada or English for instant agricultural clarification.</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Language Filter / Preference -->
-                        <div class="control-item">
-                            <label for="selectChatLang">Voice Lang:</label>
-                            <select id="selectChatLang" class="form-control form-control-sm">
-                                <option value="Kannada" selected>ಕನ್ನಡ (Kannada Voice)</option>
-                                <option value="English">English (English Voice)</option>
-                            </select>
+                        <div class="auth-trust-badge">
+                            <span>🔒 Secured with Google Firebase Cloud Identity</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Auth Action Form Card -->
+                    <div class="auth-action-card">
+                        <!-- Alert Box for feedback messages -->
+                        <div id="authAlertBox" class="auth-alert-box" style="display: none;" role="alert"></div>
+
+                        <!-- STATE 1: Unauthenticated (Login & Register) -->
+                        <div id="authUnauthenticatedView">
+                            <div class="auth-card-header">
+                                <h3 class="auth-card-title">Welcome to Krishankura</h3>
+                                <p class="auth-card-subtitle">Choose your preferred sign-in method to continue</p>
+                            </div>
+
+                            <!-- Google One-Click Sign-In Button -->
+                            <button type="button" class="btn-google-auth" id="btnGoogleSignIn" title="Sign in with your Google Account">
+                                <svg class="google-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                </svg>
+                                <span>Continue with Google</span>
+                            </button>
+
+                            <p class="auth-method-note">
+                                <span>🔒</span> Only Google email accounts. Fast, official, and secure sign-in.
+                            </p>
+
+                            <div class="auth-divider">
+                                <span>or sign in with email</span>
+                            </div>
+
+                            <!-- Pill Tabs: Sign In / Create Account -->
+                            <div class="auth-tab-bar" role="tablist">
+                                <button type="button" class="auth-tab-btn active" id="tabBtnSignIn" role="tab">
+                                    Sign In (ಲಾಗಿನ್)
+                                </button>
+                                <button type="button" class="auth-tab-btn" id="tabBtnSignUp" role="tab">
+                                    Create Account (ಖಾತೆ ರಚಿಸಿ)
+                                </button>
+                            </div>
+
+                            <!-- Panel 1: Sign In with Email/Password -->
+                            <div id="panelSignIn" class="auth-panel-content">
+                                <form id="formSignIn" autocomplete="on">
+                                    <div class="auth-input-group">
+                                        <label for="inputSignInEmail">Google or Personal Email</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">✉️</span>
+                                            <input type="email" id="inputSignInEmail" class="form-control" placeholder="farmer@gmail.com" required autocomplete="email">
+                                        </div>
+                                    </div>
+
+                                    <div class="auth-input-group">
+                                        <label for="inputSignInPassword">Password</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">🔑</span>
+                                            <input type="password" id="inputSignInPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                                            <button type="button" class="btn-toggle-password" data-target="inputSignInPassword" title="Show/Hide Password">👁️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="auth-form-options">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="chkRememberMe" checked>
+                                            <span>Remember me</span>
+                                        </label>
+                                        <button type="button" class="btn-text-link" id="btnForgotPassword">
+                                            Forgot password?
+                                        </button>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-auth-submit" id="btnSubmitSignIn">
+                                        <span>Sign In to Krishankura ➔</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Panel 2: Create Account with Email/Password -->
+                            <div id="panelSignUp" class="auth-panel-content" style="display: none;">
+                                <form id="formSignUp" autocomplete="on">
+                                    <div class="auth-input-group">
+                                        <label for="inputSignUpName">Farmer / Farm Owner Full Name</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">👤</span>
+                                            <input type="text" id="inputSignUpName" class="form-control" placeholder="e.g. Ramesh Kumar" required autocomplete="name">
+                                        </div>
+                                    </div>
+
+                                    <div class="auth-input-group">
+                                        <label for="inputSignUpEmail">Google Email Address</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">✉️</span>
+                                            <input type="email" id="inputSignUpEmail" class="form-control" placeholder="farmer@gmail.com" required autocomplete="email">
+                                        </div>
+                                    </div>
+
+                                    <div class="auth-input-group">
+                                        <label for="inputSignUpPassword">Create Password</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">🔑</span>
+                                            <input type="password" id="inputSignUpPassword" class="form-control" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password">
+                                            <button type="button" class="btn-toggle-password" data-target="inputSignUpPassword" title="Show/Hide Password">👁️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="auth-input-group">
+                                        <label for="inputSignUpConfirmPassword">Confirm Password</label>
+                                        <div class="input-with-icon">
+                                            <span class="field-icon">🔒</span>
+                                            <input type="password" id="inputSignUpConfirmPassword" class="form-control" placeholder="Re-enter password" minlength="6" required autocomplete="new-password">
+                                            <button type="button" class="btn-toggle-password" data-target="inputSignUpConfirmPassword" title="Show/Hide Password">👁️</button>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-auth-submit" id="btnSubmitSignUp">
+                                        <span>Create Krishankura Account ➔</span>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
 
-                        <!-- Pace Slider -->
-                        <div class="control-item">
-                            <label for="rangePace">Pace:</label>
-                            <input type="range" id="rangePace" min="0.8" max="1.2" step="0.1" value="1.0" style="width: 55px; cursor: pointer;">
-                            <span id="paceValueLabel" style="font-size: 11px; font-weight: 700; color: var(--text-muted);">1.0x</span>
-                        </div>
+                        <!-- STATE 2: Authenticated Session Card -->
+                        <div id="authAuthenticatedView" style="display: none;">
+                            <div class="auth-card-header" style="text-align: center;">
+                                <div class="auth-avatar-large">
+                                    <img src="" alt="" id="authUserPhoto" style="display: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-earth);" />
+                                    <div class="auth-initial-circle" id="authUserInitial">👤</div>
+                                </div>
+                                <h3 class="auth-card-title" id="authUserName">Farmer Name</h3>
+                                <p class="auth-card-subtitle" id="authUserEmail">farmer@gmail.com</p>
+                                <div style="display: flex; justify-content: center; gap: 8px; margin-top: 8px;">
+                                    <span class="badge success" id="authUserProviderBadge">Google Account</span>
+                                    <span class="badge info" id="authUserUid" style="font-family: monospace; font-size: 10px;">UID</span>
+                                </div>
+                            </div>
 
-                        <!-- Auto-Speak Toggle -->
-                        <div class="control-item" style="margin-left: 2px;">
-                            <input type="checkbox" id="checkAutoSpeak" checked style="cursor: pointer;">
-                            <label for="checkAutoSpeak" style="cursor: pointer;">🔊 Auto-Speak</label>
+                            <div class="auth-signed-in-box">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                                    <span style="font-size: 20px;">🌾</span>
+                                    <div>
+                                        <strong style="color: var(--brand-deep); font-size: 13.5px;">Your Farm Profile is Active</strong>
+                                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Market alerts, soil health analysis, and voice chat history are synced.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                                <button type="button" class="btn btn-primary" onclick="navigateToPage('page-home')" style="width: 100%; justify-content: center; height: 44px;">
+                                    <span>🚀 Go to Farmer Dashboard</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="navigateToPage('page-markets')" style="width: 100%; justify-content: center; height: 40px;">
+                                    <span>📊 Check Today's APMC Mandi Prices</span>
+                                </button>
+                                <button type="button" class="btn btn-outline" id="btnSignOut" style="width: 100%; justify-content: center; color: #dc2626; border-color: #fca5a5; height: 40px;">
+                                    <span>🚪 Sign Out (ಲಾಗ್‌ಔಟ್)</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Live Conversational Assistant Memory Context Strip -->
-                <div class="memory-context-strip">
-                    <strong style="font-size: 12px; color: var(--primary-dark); display: flex; align-items: center; gap: 4px;">
-                        🧠 Assistant Memory:
-                    </strong>
-                    <div id="memoryBadgesContainer" class="memory-badges-list">
-                        <span class="badge info" style="font-size: 11px; padding: 3px 8px;">📌 Status: Initializing session...</span>
-                    </div>
-                </div>
-
-                <!-- Interactive Chat Stream Box -->
-                <div id="chatStream" class="chat-stream-box">
-                    <!-- Messages will be injected dynamically -->
-                </div>
-
-                <!-- Quick Suggestion Prompt Chips -->
-                <div class="quick-chips-wrapper">
-                    <button class="quick-prompt-chip" data-prompt="ನನ್ನ ಹೊಲಕ್ಕೆ ಯಾವ ಬೆಳೆ ಸೂಕ್ತ? (Which crop is suitable for my land?)">
-                        🌱 ಯಾವ ಬೆಳೆ ಸೂಕ್ತ? (Which crop is best?)
-                    </button>
-                    <button class="quick-prompt-chip" data-prompt="ನಾನು ರಾಗಿ ಬೆಳೆಯುತ್ತೇನೆ, ಬಿತ್ತನೆ ಮತ್ತು ಗೊಬ್ಬರದ ವಿವರ ನೀಡಿ (I grow Ragi, give sowing and fertilizer details)">
-                        🌾 ರಾಗಿ ಕೃಷಿ ಸಲಹೆ (Ragi guidance)
-                    </button>
-                    <button class="quick-prompt-chip" data-prompt="ನನ್ನ ಮಣ್ಣಿನ ಪ್ರಕಾರ ಮತ್ತು ಹವಾಮಾನಕ್ಕೆ ತಕ್ಕಂತೆ ಬಜೆಟ್ ತಿಳಿಸಿ (Give cultivation budget for my soil & climate)">
-                        💰 ಕೃಷಿ ಬಜೆಟ್ ಎಷ್ಟು? (Cultivation budget?)
-                    </button>
-                    <button class="quick-prompt-chip" data-prompt="Please speak in English">
-                        🌐 Speak in English
-                    </button>
-                    <button class="quick-prompt-chip" data-prompt="ದಯವಿಟ್ಟು ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ (Please speak in Kannada)">
-                        🗣️ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ
-                    </button>
-                </div>
-
-                <!-- Voice Input Controls & Mic Action Bar -->
-                <div class="chat-input-bar">
-                    <!-- Pulsing Microphone Button -->
-                    <button id="btnVoiceMic" class="btn-mic" title="Click to speak in Kannada or English">
-                        <span class="mic-icon">🎙️</span>
-                    </button>
-
-                    <!-- Text Input Box -->
-                    <div style="flex: 1; min-width: 200px;">
-                        <input type="text" id="inputUserChat" class="form-control" placeholder="Speak into microphone or type your farming question..." style="height: 46px; font-size: 14px;">
-                    </div>
-
-                    <!-- Send Button -->
-                    <button id="btnSendChat" class="btn btn-primary" style="height: 46px; padding: 0 22px; font-weight: 600;">
-                        ➤ Send
-                    </button>
-                </div>
-                
-                <div id="micStatusText" class="mic-status-text">
-                    Tap mic to speak or type your question in Kannada / English
-                </div>
-
-            </div>
-
-        </section>
+            </section>
+        </div> <!-- /#page-login -->
 
     </main>
 
+    <!-- ==================================================================== -->
+    <!-- MODALS: FARMER PROFILE -->
+    <!-- ==================================================================== -->
+
+    <!-- Modal 1: Farmer Profile Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="card-title">👤 Farmer Profile & Landholding Data</h3>
+                <button type="button" class="modal-close-btn" id="btnCloseProfile">&times;</button>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <p style="font-size: 13px; color: var(--text-secondary);">
+                    This profile is stored securely in your local SQLite database (<kbd>schemes_dev.db</kbd>) and synchronizes automatically with the voice assistant.
+                </p>
+            </div>
+            <div class="stored-profile-grid" style="margin-bottom: 20px;">
+                <div>
+                    <span class="label-text">Farmer Name</span>
+                    <strong id="modalProfileName">Farmer</strong>
+                </div>
+                <div>
+                    <span class="label-text">Contact Phone</span>
+                    <strong id="modalProfilePhone">9876543210</strong>
+                </div>
+                <div>
+                    <span class="label-text">Location</span>
+                    <strong id="modalProfileLoc">Karnataka</strong>
+                </div>
+                <div>
+                    <span class="label-text">Acreage</span>
+                    <strong id="modalProfileAcres">2.0 Acres</strong>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCloseProfileBtn">Close</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('profileModal').classList.remove('active'); navigateToPage('page-guidance');">
+                    Edit Location & Acres
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- FOOTER -->
+    <!-- ==================================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col" style="flex: 2;">
+                <h4 style="font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                    🌱 Krishankura AI • ಕೃಷಾಂಕುರ
+                </h4>
+                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; max-width: 440px; margin-top: 8px;">
+                    An evidence-based digital agronomy platform built for Indian small and marginal farmers. Combines Google Earth Engine soil classification, Open-Meteo meteorology, Sarvam AI bilingual voice synthesis, and verified ICAR cultivation calendars.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Platform Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-home')">Home Overview</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-markets')">Market Prices & MSP</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-guidance')">Crop Guidance & Soil</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-weather')">Weather & Climate</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-schemes')">Government Schemes</a></li>
+                    <li><a href="javascript:void(0)" onclick="navigateToPage('page-chatbot')">Bilingual Voice Assistant</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Verified Scientific Sources</h4>
+                <ul class="footer-links">
+                    <li><a href="https://icar.org.in" target="_blank" rel="noopener">ICAR Packages of Practice</a></li>
+                    <li><a href="https://uasd.edu" target="_blank" rel="noopener">UAS Dharwad Agrometeorology</a></li>
+                    <li><a href="https://pmkisan.gov.in" target="_blank" rel="noopener">PM-Kisan Portal</a></li>
+                    <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo Weather API</a></li>
+                    <li><a href="https://openlandmap.org" target="_blank" rel="noopener">OpenLandMap Soil Texture</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                © 2026 Krishankura AI Platform. Developed for the Indian Agriculture & Farmer Innovation Hackathon.
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <span>🔒 Privacy Protected</span>
+                <span>🌾 Built for Indian Farmers</span>
+                <span>⚡ High Performance Vanilla Web Stack</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================================================================== -->
+    <!-- FLOATING BOTTOM-RIGHT AI VOICE ASSISTANT BOT -->
+    <!-- ==================================================================== -->
+
+    <!-- Floating Callout Hint Pill -->
+    <div class="floating-fab-callout" id="floatingFabCallout" onclick="toggleFloatingVoiceWidget(true)">
+        <span class="callout-pulse"></span>
+        <span>🎙️ AI Voice • ಮಾತನಾಡಿ</span>
+    </div>
+
+    <!-- Floating Launcher Button (FAB) -->
+    <button type="button" class="floating-voice-fab" id="floatingVoiceFab" aria-label="Open Krishankura AI Voice Assistant" title="Click to ask AI Voice Assistant in Kannada or English">
+        <span class="fab-icon">🎙️</span>
+        <span class="fab-status-dot" title="Live Voice Online"></span>
+    </button>
+
+    <!-- Floating Interactive Voice Assistant Panel -->
+    <div class="floating-voice-panel" id="floatingVoicePanel" role="dialog" aria-labelledby="floatingPanelTitle" aria-hidden="true">
+        <!-- Header -->
+        <div class="floating-panel-header">
+            <div class="floating-panel-title-group">
+                <div class="floating-panel-avatar" aria-hidden="true" style="padding: 2px;">
+                    <svg viewBox="0 0 44 44" fill="none" style="width: 24px; height: 24px; display: block;">
+                        <circle cx="22" cy="22" r="21" fill="#174D35" stroke="#C4A46C" stroke-width="1.2"/>
+                        <path d="M12 34 C17 37 27 37 32 34" stroke="#C4A46C" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M22 34 V15" stroke="#FFF2D6" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M22 26 C15 25 10 19 12 13 C18 13 22 19 22 26 Z" fill="#34D399"/>
+                        <path d="M22 23 C28 21 33 16 32 10 C26 10 22 16 22 23 Z" fill="#FBBF24"/>
+                        <circle cx="22" cy="11.5" r="1.8" fill="#FFFBEB"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="floating-panel-title" id="floatingPanelTitle">Krishankura Voice AI</h3>
+                    <div class="floating-panel-sub">
+                        <span>🟢</span>
+                        <span>Sarvam AI • ದ್ವಿಭಾಷಾ ಧ್ವನಿ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-panel-actions">
+                <button type="button" class="floating-action-btn" id="btnFloatingLangToggle" title="Toggle Speaking Voice Language (ಕನ್ನಡ / English)">
+                    ಕನ್ನಡ
+                </button>
+                <button type="button" class="floating-action-btn" id="btnFloatingExpand" title="Expand to Full Page View">
+                    ⤢
+                </button>
+                <button type="button" class="floating-action-btn" id="btnFloatingClose" title="Minimize Voice Assistant">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Voice Toolbar & Live Audio Wave Visualizer -->
+        <div class="floating-voice-toolbar">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <label for="floatingVoiceSpeaker" style="font-weight: 600; color: var(--text-secondary); font-size: 11px;">Voice:</label>
+                <select id="floatingVoiceSpeaker" class="floating-speaker-select">
+                    <option value="kavya" selected>👩 Kavya (Female)</option>
+                    <option value="priya">👩 Priya (Expressive)</option>
+                    <option value="aditya">👨 Aditya (Male)</option>
+                    <option value="rahul">👨 Rahul (Friendly)</option>
+                    <option value="roopa">👩 Roopa (Gentle)</option>
+                    <option value="ratan">👨 Ratan (Male)</option>
+                </select>
+            </div>
+
+            <!-- Waveform Animation Bars -->
+            <div class="floating-wave-visualizer" id="floatingWaveVisualizer" title="Voice audio waveform activity">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+            </div>
+        </div>
+
+        <!-- Scrollable Conversation Stream -->
+        <div class="floating-chat-stream" id="floatingChatStream">
+            <!-- Initialized with welcome message & dynamically updated -->
+        </div>
+
+        <!-- 1-Tap Quick Suggestion Chips -->
+        <div class="floating-quick-chips">
+            <button type="button" class="floating-chip-btn" data-prompt="ದಾವಣಗೆರೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮೆಕ್ಕೆಜೋಳದ ಕನಿಷ್ಠ, ಗರಿಷ್ಠ ಮತ್ತು ಮಾದರಿ ದರ ಎಷ್ಟು?">
+                📊 ಮೆಕ್ಕೆಜೋಳ ದರ (Maize)
+            </button>
+            <button type="button" class="floating-chip-btn" data-prompt="ನನ್ನ ಹೊಲಕ್ಕೆ ಯಾವ ಬೆಳೆ ಸೂಕ್ತ ಮತ್ತು ಎಷ್ಟು ಲಾಭ ಬರಬಹುದು?">
+                🌱 ಸೂಕ್ತ ಬೆಳೆ (Best Crop)
+            </button>
+            <button type="button" class="floating-chip-btn" data-prompt="ಇಂದಿನ ಹವಾಮಾನ ಮತ್ತು ಮುಂದಿನ ೭ ದಿನಗಳ ಮಳೆ ಮುನ್ಸೂಚನೆ ತಿಳಿಸಿ">
+                🌧️ ಲೈವ್ ಹವಾಮಾನ (Weather)
+            </button>
+            <button type="button" class="floating-chip-btn" data-prompt="ಪಿಎಂ-ಕಿಸಾನ್ ಮತ್ತು ಬೆಳೆ ವಿಮೆ ಯೋಜನೆಗಳ ವಿವರ ನೀಡಿ">
+                🏛️ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು (Schemes)
+            </button>
+            <button type="button" class="floating-chip-btn" data-prompt="ರಾಗಿ ಬೆಳೆಯಲ್ಲಿ ಬೆಂಕಿ ರೋಗದ ಲಕ್ಷಣಗಳು ಮತ್ತು ನಿಯಂತ್ರಣ ಕ್ರಮಗಳು">
+                🌾 ರಾಗಿ ಬೆಂಕಿ ರೋಗ (Ragi Blast)
+            </button>
+            <button type="button" class="floating-chip-btn" data-prompt="Please explain today's market rates in English">
+                🌐 In English
+            </button>
+        </div>
+
+        <!-- Input Bar with Push-To-Talk Mic -->
+        <div class="floating-input-bar">
+            <div class="floating-input-flex">
+                <button type="button" class="btn-floating-mic" id="btnFloatingMic" title="Click to speak in Kannada or English">
+                    <span>🎙️</span>
+                </button>
+                <input type="text" class="floating-text-input" id="inputFloatingChat" placeholder="Speak into mic or type your question...">
+                <button type="button" class="btn-floating-send" id="btnSendFloatingChat" title="Send Question">
+                    <span>➤</span>
+                </button>
+            </div>
+            <div class="floating-status-caption" id="floatingMicStatusText">
+                🎙️ Tap mic to speak in Kannada or English • Real Sarvam AI
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="/static/js/translations.js"></script>
     <script src="/static/js/dashboard.js"></script>
     <script src="/static/js/voice_assistant.js"></script>
+    <script type="module" src="/static/js/firebase_auth.js"></script>
+
 </body>
 </html>

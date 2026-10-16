@@ -12,14 +12,11 @@ import json
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-
-DB_PATH = Path(__file__).resolve().parent / "schemes_dev.db"
+import db_config
 
 
 def get_db() -> sqlite3.Connection:
-    conn = sqlite3.connect(str(DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+    return db_config.get_db_connection()
 
 
 def init_chat_tables() -> None:

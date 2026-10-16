@@ -48,6 +48,31 @@ def get_available_speakers() -> List[Dict[str, str]]:
     return list(SUPPORTED_SPEAKERS.values())
 
 
+def normalize_text_for_speech(text: str, lang_code: str = "kn-IN") -> str:
+    """Preprocesses text for optimal pronunciation on Sarvam AI TTS (bulbul:v3)."""
+    import re
+    t = text.strip()
+    if "kn" in lang_code.lower():
+        t = re.sub(r'₹\s*(\d[\d,]*)', r'\1 ರೂಪಾಯಿ', t)
+        t = re.sub(r'(\d+)\s*/\s*(?:Qtl|ಕ್ವಿಂಟಲ್|ಕ್ವಿ)', r'\1 ರೂಪಾಯಿ ಪ್ರತಿ ಕ್ವಿಂಟಲ್', t)
+        t = t.replace('/Qtl', ' ಪ್ರತಿ ಕ್ವಿಂಟಲ್')
+        t = t.replace('/qtl', ' ಪ್ರತಿ ಕ್ವಿಂಟಲ್')
+        t = t.replace('/Quintal', ' ಪ್ರತಿ ಕ್ವಿಂಟಲ್')
+        t = t.replace('APMC', 'ಎಪಿಎಂಸಿ')
+        t = t.replace('MSP', 'ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ')
+        t = t.replace('NPK', 'ಎನ್‌ಪಿಕೆ')
+        t = t.replace('DAP', 'ಡಿಎಪಿ')
+    else:
+        t = re.sub(r'₹\s*(\d[\d,]*)', r'\1 rupees', t)
+        t = t.replace('/Qtl', ' per quintal')
+        t = t.replace('/qtl', ' per quintal')
+        t = t.replace('/Quintal', ' per quintal')
+        t = t.replace('APMC', 'A.P.M.C.')
+        t = t.replace('MSP', 'M.S.P.')
+    t = re.sub(r'[*_#`•]', '', t)
+    return t.strip()
+
+
 def synthesize_speech(
     text: str,
     target_language_code: str = "kn-IN",
@@ -57,41 +82,32 @@ def synthesize_speech(
 ) -> Optional[str]:
     """
     Synthesize text to speech using Sarvam AI TTS API (bulbul:v3).
-
-    Args:
-        text: Input text string to speak (Kannada or English).
-        target_language_code: "kn-IN" (Kannada) or "en-IN" (Indian English).
-        speaker: Speaker identifier (e.g. "kavya", "priya", "aditya", "rahul", "roopa", "ratan").
-        pace: Speed of speech between 0.7 and 1.3 (default 1.0).
-        api_key: Optional override for Sarvam API key.
-
-    Returns:
-        Base64-encoded audio WAV string if successful, or None if failed/unconfigured.
     """
     key = api_key or os.getenv("SARVAM_API_KEY", SARVAM_API_KEY)
     if not key:
         return None
 
-    clean_text = text.strip()
+    # Normalize language code
+    if "kn" in (target_language_code or "").lower():
+        lang_code = "kn-IN"
+    else:
+        lang_code = "en-IN"
+
+    clean_text = normalize_text_for_speech(text or "", lang_code)
     if not clean_text:
         return None
 
     # Limit text length per chunk for voice output
-    if len(clean_text) > 450:
-        clean_text = clean_text[:450] + "..."
+    if len(clean_text) > 480:
+        clean_text = clean_text[:480] + "..."
 
     headers = {
         "api-subscription-key": key,
         "Content-Type": "application/json"
     }
 
-    # Normalize language code
-    if "kn" in target_language_code.lower():
-        lang_code = "kn-IN"
-    else:
-        lang_code = "en-IN"
-
     chosen_speaker = speaker if speaker in SUPPORTED_SPEAKERS else DEFAULT_SPEAKER
+
 
     payload = {
         "inputs": [clean_text],

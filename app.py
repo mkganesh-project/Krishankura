@@ -50,15 +50,13 @@ import ai_engine
 import chatbot_db as cdb
 import sarvam_voice as sv
 import voice_chatbot as vc
-
-DB_PATH = Path(__file__).resolve().parent / "schemes_dev.db"
+import market_service as ms
+import db_config
 
 
 def _get_farmer_db() -> sqlite3.Connection:
     """Connect to SQLite schemes_dev.db for farmer profile persistence."""
-    conn = sqlite3.connect(str(DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+    return db_config.get_db_connection()
 
 # ─── Blueprint Definition ─────────────────────────────────────────────────────
 
@@ -124,6 +122,95 @@ def api_location_analysis():
         return jsonify(analysis), 200
     except Exception as err:
         return jsonify({"error": f"Location analysis failed: {str(err)}"}), 502
+
+
+@calendar_api.route("/detect-ip-location", methods=["GET"])
+def api_detect_ip_location():
+    """
+    GET /api/detect-ip-location
+    Acquires real network location as high-reliability fallback when browser GPS is blocked/denied.
+    """
+    try:
+        loc = ls.get_ip_location()
+        return jsonify(loc), 200
+    except Exception as err:
+        return jsonify({"error": f"IP location detection failed: {str(err)}"}), 500
+
+
+@calendar_api.route("/set-language", methods=["GET", "POST"])
+def api_set_language():
+    """
+    POST or GET /api/set-language
+    Payload: {"language": "kn" | "en"}
+    Persists preferred language in farmer memory and returns bilingual metadata.
+    """
+    if request.method == "POST":
+        data = request.get_json(silent=True) or {}
+        lang_raw = data.get("language") or request.args.get("language") or "en"
+    else:
+        lang_raw = request.args.get("language") or request.args.get("lang") or "en"
+
+    lang = "kn" if "kn" in str(lang_raw).lower() else "en"
+    preferred_lang_full = "Kannada" if lang == "kn" else "English"
+
+    # Persist in SQLite farmer memory for AI assistant alignment
+    try:
+        farmer_id = cdb.get_current_farmer_id()
+        cdb.update_farmer_memory(farmer_id, {
+            "preferred_language": preferred_lang_full,
+            "active_speaking_language": preferred_lang_full
+        })
+    except Exception:
+        pass
+
+    return jsonify({
+        "status": "success",
+        "language": lang,
+        "language_name": "ಕನ್ನಡ (Kannada)" if lang == "kn" else "English",
+        "preferred_language": preferred_lang_full,
+        "voice_target": "kn-IN" if lang == "kn" else "en-IN"
+    }), 200
+
+
+@calendar_api.route("/soil-and-climate", methods=["GET", "POST"])
+def api_soil_and_climate():
+    """
+    GET or POST /api/soil-and-climate?latitude=...&longitude=...
+    Retrieves actual soil profile from Google Earth Engine / SoilGrids (250m)
+    and past/future climate temperature analytics from Open-Meteo.
+    """
+    if request.method == "POST":
+        data = request.get_json(silent=True) or {}
+        lat_in = data.get("latitude") if data.get("latitude") is not None else request.args.get("latitude")
+        lon_in = data.get("longitude") if data.get("longitude") is not None else request.args.get("longitude")
+        acres_in = data.get("acres", 1.0)
+    else:
+        lat_in = request.args.get("latitude")
+        lon_in = request.args.get("longitude")
+        acres_in = request.args.get("acres", 1.0)
+
+    if lat_in is None or lon_in is None:
+        return jsonify({"error": "Coordinates (latitude and longitude) are required."}), 400
+
+    try:
+        lat = float(lat_in)
+        lon = float(lon_in)
+        acres = float(acres_in)
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid coordinates or acreage. Must be numeric."}), 400
+
+    try:
+        data = ls.analyze_farm_location(lat, lon, acres=acres)
+        return jsonify({
+            "status": "success",
+            "coordinates": data["coordinates"],
+            "administrative": data["administrative"],
+            "soil": data["soil"],
+            "climate": data["climate"],
+            "weather_summary": data["weather_summary"]
+        }), 200
+    except Exception as err:
+        return jsonify({"error": f"Failed to retrieve soil and climate: {str(err)}"}), 502
 
 
 # ─── Part 1: Crop Recommendations Endpoint ────────────────────────────────────
@@ -570,6 +657,44 @@ def api_compare():
     return jsonify(result), 200
 
 
+@calendar_api.route("/market-prices", methods=["GET"])
+def api_market_prices():
+    """
+    GET /api/market-prices?commodity=Maize&district=Davanagere&search=...
+    Returns Krishi Marata Vahini daily APMC market prices.
+    """
+    commodity = request.args.get("commodity")
+    district = request.args.get("district")
+    market = request.args.get("market")
+    search = request.args.get("search")
+    data = ms.get_market_prices(commodity=commodity, district=district, market=market, search=search)
+    return jsonify(data), 200
+
+
+@calendar_api.route("/market-prices/summary", methods=["GET"])
+def api_market_prices_summary():
+    """GET /api/market-prices/summary — Commodity-wise price ranges (Min, Max, Modal)."""
+    return jsonify(ms.get_market_price_summary()), 200
+
+
+@calendar_api.route("/market-prices/history", methods=["GET"])
+def api_market_prices_history():
+    """
+    GET /api/market-prices/history?commodity=Maize&market=Davanagere%20APMC&days=7
+    Returns realistic day-by-day historical APMC market prices (7 days, 1 month, present price).
+    """
+    commodity = request.args.get("commodity", "Maize")
+    market = request.args.get("market")
+    days_arg = request.args.get("days", 7)
+    try:
+        days = int(days_arg)
+    except (ValueError, TypeError):
+        days = 7
+    data = ms.get_market_price_history(commodity=commodity, market=market, days=days)
+    return jsonify(data), 200
+
+
+
 @calendar_api.route("/crop-plan", methods=["GET"])
 def api_crop_plan():
     """
@@ -817,6 +942,10 @@ def api_chat_message():
     preferred_lang = data.get("preferred_language", "Kannada")
     speaker = data.get("voice_speaker", "kavya")
     pace = float(data.get("voice_pace", 1.0))
+    lat_val = data.get("latitude")
+    lon_val = data.get("longitude")
+    dist_val = data.get("district")
+    state_val = data.get("state")
 
     if not message:
         return jsonify({"error": "Empty message."}), 400
@@ -824,7 +953,11 @@ def api_chat_message():
     reply_data = vc.generate_bilingual_reply(
         user_message=message,
         session_id=session_id,
-        preferred_language=preferred_lang
+        preferred_language=preferred_lang,
+        latitude=lat_val,
+        longitude=lon_val,
+        district=dist_val,
+        state=state_val
     )
 
     english_reply: str = reply_data["english_reply"]
@@ -852,7 +985,27 @@ def api_chat_message():
         "selected_voice": speaker,
         "intent": reply_data.get("intent"),
         "extracted_memory": reply_data.get("extracted_memory"),
-        "total_memory": reply_data.get("total_memory")
+        "total_memory": reply_data.get("total_memory"),
+        "visual_aid": reply_data.get("visual_aid")
+    }), 200
+
+
+@calendar_api.route("/visual/generate", methods=["POST"])
+def api_visual_generate():
+    """
+    POST /api/visual/generate
+    Generates educational agricultural visual representation via Hugging Face Inference API.
+    """
+    import hf_visual
+    data = request.get_json(silent=True) or {}
+    image_prompt = data.get("image_prompt", "").strip()
+    if not image_prompt:
+        return jsonify({"error": "image_prompt is required."}), 400
+    image_url = hf_visual.get_visual_image_url(image_prompt)
+    return jsonify({
+        "status": "success",
+        "image_url": image_url,
+        "image_prompt": image_prompt
     }), 200
 
 
@@ -884,22 +1037,25 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
     # Register the modular API blueprint
     app.register_blueprint(calendar_api)
 
-    # Web UI Dashboard Route
+    # Web UI Unified Dashboard Route (integrating Geolocation, Crop Calendar & Voice Assistant)
     @app.route("/")
     @app.route("/dashboard")
+    @app.route("/calendar")
     def index():
+        grid = fc.get_calendar_grid()
+        seasons = fc.get_season_summary()
+        current_season = fc.get_current_season()
+        all_crops = fc.get_all_crops()
         view = request.args.get("view")
-        if view == "calendar":
-            grid = fc.get_calendar_grid()
-            seasons = fc.get_season_summary()
-            current_season = fc.get_current_season()
-            return render_template(
-                "calendar.html",
-                grid=grid,
-                seasons=seasons,
-                current_season=current_season,
-            )
-        return render_template("dashboard.html")
+        initial_tab = "section-calendar" if (view == "calendar" or request.path == "/calendar") else "section-location"
+        return render_template(
+            "dashboard.html",
+            grid=grid,
+            seasons=seasons,
+            current_season=current_season,
+            all_crops=all_crops,
+            initial_tab=initial_tab,
+        )
 
     # Centralized JSON error handlers for 400, 404, 500
     @app.errorhandler(400)
